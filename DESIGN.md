@@ -1,5 +1,5 @@
 ---
-name: Meat Thermo
+name: À point
 description: The meat is the interface. A cookbook doneness plate that recolours with the probe.
 colors:
   ground: "#4B1020"
@@ -175,7 +175,7 @@ components:
     height: "64px"
 ---
 
-# Design System: Meat Thermo
+# Design System: À point
 
 ## Overview
 

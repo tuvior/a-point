@@ -51,7 +51,7 @@ class Notices(private val context: Context) {
   }
 
   private fun cookText(c: Cook?, core: Double?, now: Long, f: Boolean): Pair<String, String> {
-    if (c == null) return "Meat Thermo" to "Connecting"
+    if (c == null) return "À point" to "Connecting"
     val goal = "target ${degrees(c.target, f)}"
     if (core == null) return "No reading" to goal.replaceFirstChar { it.uppercase() }
     if (c.phase == Phase.RESTING) return "${degrees(core, f)}, $goal" to "Resting"

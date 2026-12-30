@@ -5,7 +5,7 @@ primary_target: "App.tsx"
 related_targets: []
 ---
 
-# Meat Thermo app
+# À point app
 
 Mode: operate. Platform: Android phone, portrait. One user, cooking at home.
 Job: see the inside temperature at a glance, set a target in seconds, be called when it is ready.
