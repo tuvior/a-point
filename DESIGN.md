@@ -84,7 +84,6 @@ typography:
     fontWeight: 500
     lineHeight: "20px"
 rounded:
-  tag: "8px"
   inset: "12px"
   choice: "14px"
   control: "16px"
@@ -174,12 +173,6 @@ components:
     rounded: "{rounded.action}"
     padding: "0 18px"
     height: "64px"
-  demo-tag:
-    backgroundColor: "{colors.cream}"
-    textColor: "{colors.ground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.tag}"
-    padding: "3px 10px"
 ---
 
 # Design System: Meat Thermo
@@ -279,7 +272,7 @@ System font scaling is honoured up to 1.5 times. Display stops at 1.2, and the h
 
 Android phone, portrait, one column. The gutter is 24px, and the slice, the heat field and the meat chip row break out of it to the screen edges.
 
-The cooking and choosing screens share one frame, the Stage. Outside temperature is top left, with demo tag, probe battery and settings top right. The slice sits below, and words, controls and actions are pushed to the bottom, within reach of the thumb. Controls always fit: the slice takes the height they leave, up to the screen width or 38% of the screen height, and down to 60% of that size when a notice or large text needs the room. Words start 24px below the slice, clear of the heat field. On the alarm screen its width is capped at half the screen height.
+The cooking and choosing screens share one frame, the Stage. Outside temperature is top left, with probe battery and settings top right. The slice sits below, and words, controls and actions are pushed to the bottom, within reach of the thumb. Controls always fit: the slice takes the height they leave, up to the screen width or 38% of the screen height, and down to 60% of that size when a notice or large text needs the room. Words start 24px below the slice, clear of the heat field. On the alarm screen its width is capped at half the screen height.
 
 Spacing steps are 8px between sibling choices, 12px within a group or button row, 16px between blocks, 24px for the gutter and 36px between settings groups. A headline and its detail are 4px apart. Screens add 20px below their last control on top of the system inset. Everything but the alarm screen scrolls when content is taller than the phone.
 
@@ -295,7 +288,7 @@ There are no shadows. Depth is tonal: ground, far heat, near heat, then the slic
 
 ## Shapes
 
-Two shape languages meet. Meat is organic: a smooth closed outline through 10 to 12 points, specific to each meat, and reused at larger scales for the heat bands (1.36 and 1.72 wide, flatter below) and the search waves. Controls are soft rectangles whose radius grows with their role: 8px tag, 12px button inside a notice, 14px choices, 16px icon buttons and thumb, 18px actions, notices and device rows.
+Two shape languages meet. Meat is organic: a smooth closed outline through 10 to 12 points, specific to each meat, and reused at larger scales for the heat bands (1.36 and 1.72 wide, flatter below) and the search waves. Controls are soft rectangles whose radius grows with their role: 12px button inside a notice, 14px choices, 16px icon buttons and thumb, 18px actions, notices and device rows.
 
 The rings of the slice are the same outline at 0.945, 0.875, 0.805, 0.73, 0.65 and 0.56. The fat line lies behind it, slightly larger, and shifted for pork and lamb so that it is thicker on one side. A few 4px strokes at 60% opacity mark the grain.
 
@@ -342,10 +335,6 @@ Outlined rows, at least 64px high with an 18px radius. Thermometer name in Label
 
 An outlined battery whose inside fills with the charge, next to the percentage in Label.
 
-### Demo Tag
-
-A small cream tag (8px radius) beside the battery whenever the data is not real.
-
 ### The Slice (signature)
 
 Fat line, crust, six rings, grain and one number. The core ring and the number are the measured temperature. Only while the target is being changed, and 1.2 seconds after, do they show the target instead. The outer rings illustrate that the edge is always further along; they are not measurements. A stale slice drops to 35% opacity.
@@ -377,7 +366,6 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 - **Do** write labels: state, number, action.
 - **Do** put the fix inside the notice that reports the problem.
 - **Do** give a new meat its own outline, crust, fat offset, grain and ramp.
-- **Do** show the Demo tag, and leave clock times out, whenever the data is simulated.
 
 ### Don't:
 

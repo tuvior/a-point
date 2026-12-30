@@ -43,8 +43,6 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   private var baseBattery: Int? = null
 
   private var visible = false
-  private var demo: DemoThermometer? = null
-  private var demoFrom = 0L
   private var savedAt = 0L
   private var warnedSilent = false
   private var warnedHot = false
@@ -63,11 +61,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     }, IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED)
   }
 
-  /** Demo time runs faster than the clock on the wall. */
-  private fun now(): Long {
-    val real = System.currentTimeMillis()
-    return if (demo == null) real else demoFrom + (real - demoFrom) * DemoThermometer.SPEED
-  }
+  private fun now() = System.currentTimeMillis()
 
   fun permitted() = listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
     .all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
@@ -76,7 +70,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   /** Reconnects to the known thermometer, or looks for one. Safe to call repeatedly. */
   fun connect() {
-    if (demo != null || !permitted()) return
+    if (!permitted()) return
     val known = device
     if (known != null) link.hold(known) else if (link.status != LinkStatus.SEARCHING) link.search()
     changed()
@@ -108,7 +102,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   }
 
   /** Nobody is looking and nothing is cooking: let the thermometer sleep. */
-  private val rest = Runnable { if (!visible && cook == null) { link.release(); if (demo != null) stopDemo() } }
+  private val rest = Runnable { if (!visible && cook == null) link.release() }
 
   override fun onLinkChanged() = changed()
 
@@ -235,45 +229,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     changed()
   }
 
-  private fun variant() = demo?.variant ?: Variant.fromName(device?.name)
-
-  // --- Demo --------------------------------------------------------------------------------
-
-  fun startDemo() {
-    if (cook != null) return
-    link.release()
-    clearReadings()
-    demoFrom = System.currentTimeMillis()
-    demo = DemoThermometer()
-    demoAt = now()
-    handler.post(demoTick)
-  }
-
-  fun stopDemo() {
-    if (demo == null) return
-    stopCook()
-    demo = null
-    handler.removeCallbacks(demoTick)
-    clearReadings()
-    if (visible) connect()
-    changed()
-  }
-
-  private var demoAt = 0L
-
-  private val demoTick = object : Runnable {
-    override fun run() {
-      val d = demo ?: return
-      // The meat goes in when a cook starts, and comes out when the alarm is stopped.
-      val c = cook
-      val at = now()
-      if (c == null) d.reset()
-      else d.pass((at - demoAt) / 1000.0, inOven = c.phase == Phase.COOKING || c.phase == Phase.RINGING)
-      demoAt = at
-      onFrame(d.variant, d.frame())
-      handler.postDelayed(this, 250)
-    }
-  }
+  private fun variant() = Variant.fromName(device?.name)
 
   // --- Staying alive -----------------------------------------------------------------------
 
@@ -293,7 +249,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     }
   }
 
-  private fun stale() = readAt == 0L || now() - readAt > if (demo != null) 120_000 else STALE_AFTER
+  private fun stale() = readAt == 0L || now() - readAt > STALE_AFTER
 
   private fun watch(c: Cook) {
     if (c.phase == Phase.DONE) return
@@ -311,7 +267,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   private fun beginService() {
     startTicking()
-    // Android only allows this kind of service with Bluetooth permission. Only the demo gets here without it.
+    // Android only allows this kind of service with Bluetooth permission.
     if (!permitted()) return
     if (wake == null) wake = context.getSystemService(PowerManager::class.java)
       .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "thermo:cook").apply { acquire(24 * 3_600_000L) }
@@ -330,7 +286,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   private fun save() {
     savedAt = now()
     val c = cook
-    if (c == null || demo != null) { prefs.edit().remove("cook").apply(); return }
+    if (c == null) { prefs.edit().remove("cook").apply(); return }
     val o = JSONObject().put("meat", c.meat).put("label", c.label).put("target", c.target)
       .put("startedAt", c.startedAt).put("phase", c.phase.name)
       .put("history", JSONArray().apply { c.samples.forEach { put(it.at); put(it.core); put(it.outside ?: NO_OUTSIDE) } })
@@ -358,12 +314,10 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   fun state(): Map<String, Any?> = mapOf(
     "link" to when {
-      demo != null -> "connected"
       !permitted() -> "needsPermission"
       else -> link.status.name.lowercase()
     },
-    "demo" to (demo != null),
-    "device" to if (demo != null) "Demo" else device?.name,
+    "device" to device?.name,
     "found" to link.found.values.map { mapOf("address" to it.address, "name" to it.name, "rssi" to it.rssi) },
     "fahrenheit" to fahrenheit,
     "early" to early,

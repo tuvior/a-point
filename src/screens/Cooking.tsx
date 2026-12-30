@@ -27,7 +27,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
     : resting ? ['Resting', `Climbing to ${deg(cook.target, f)}`]
     : cook.fellShortAt != null && cook.eta !== 'ready' ? ['Put it back in', `It stopped at ${deg(cook.fellShortAt, f)}`]
     : cook.eta === 'ready' && cook.remaining != null
-      ? [timeLeft(cook.remaining, cook.soonest!, cook.latest!), `Take out at ${deg(cook.takeOutAt, f)}${state.demo ? '' : `, around ${at(cook.remaining)}`}`]
+      ? [timeLeft(cook.remaining, cook.soonest!, cook.latest!), `Take out at ${deg(cook.takeOutAt, f)}, around ${at(cook.remaining)}`]
     : cook.eta === 'steady' ? ['Not getting hotter', null]
     : cook.eta === 'reached' ? ['Almost there', null]
     : ['Estimating time', null];
@@ -49,7 +49,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
         <Text style={type.headline}>{headline}</Text>
         {detail ? <Text style={[type.body, styles.soft]}>{detail}</Text> : null}
       </View>
-      <Curve cook={cook} fahrenheit={f} demo={state.demo} stale={state.stale} />
+      <Curve cook={cook} fahrenheit={f} stale={state.stale} />
       <View style={styles.row}>
         <Button title={done ? 'Finish' : 'Change target'} grow onPress={done ? stop : onChange} />
         <Button title={done ? 'Cook longer' : resting ? 'Finish' : 'Stop'} kind="outline" onPress={done ? onChange : stop} />

@@ -9,7 +9,7 @@ related_targets: []
 
 Mode: operate. Platform: Android phone, portrait. One user, cooking at home.
 Job: see the inside temperature at a glance, set a target in seconds, be called when it is ready.
-Constraints: inside and outside temperature both visible; stale readings never look live; alarm problems are shown; real data only, demo mode labelled.
+Constraints: inside and outside temperature both visible; stale readings never look live; alarm problems are shown; real data only.
 Open: app name, app icon approval, interface language (English assumed).
 
 ## Direction contract

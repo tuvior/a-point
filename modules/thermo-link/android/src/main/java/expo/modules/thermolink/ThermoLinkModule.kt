@@ -41,8 +41,6 @@ class ThermoLinkModule : Module() {
     Function("stopCook") { thermo { stopCook() } }
     Function("setFahrenheit") { on: Boolean -> thermo { setUnit(on) } }
     Function("setEarly") { on: Boolean -> thermo { setEarly(on) } }
-    Function("startDemo") { thermo { startDemo() } }
-    Function("stopDemo") { thermo { stopDemo() } }
 
     /** Things in the phone's settings that could stop the alarm from being heard. */
     Function("alarmProblems") {

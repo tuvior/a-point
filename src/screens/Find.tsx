@@ -50,7 +50,6 @@ export function Find({ state }: { state: ThermoState }) {
             )}
           </>
         )}
-        <Button title="Demo" kind="outline" onPress={() => Thermo.startDemo()} />
       </View>
     </ScrollView>
   );

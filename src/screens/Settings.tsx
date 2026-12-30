@@ -40,18 +40,11 @@ export function Settings({ state, onClose }: { state: ThermoState; onClose: () =
       <View style={styles.group}>
         <Text style={type.label}>Thermometer</Text>
         <Text style={[type.body, styles.soft]}>
-          {state.demo ? 'Demo' : `${state.device ?? 'None'}, ${linkText[state.link]}`}
+          {state.device ?? 'None'}, {linkText[state.link]}
           {state.probeBattery != null ? `\nProbe battery ${state.probeBattery}%` : ''}
           {state.baseBattery != null ? `\nBase battery ${state.baseBattery}%` : ''}
         </Text>
-        {state.cook ? null : state.demo ? (
-          <Button title="Leave demo" kind="outline" onPress={() => { Thermo.stopDemo(); onClose(); }} />
-        ) : (
-          <>
-            <Button title="Change thermometer" kind="outline" onPress={() => { Thermo.forget(); onClose(); }} />
-            <Button title="Demo" kind="outline" onPress={() => { Thermo.startDemo(); onClose(); }} />
-          </>
-        )}
+        {state.cook ? null : <Button title="Change thermometer" kind="outline" onPress={() => { Thermo.forget(); onClose(); }} />}
       </View>
     </ScrollView>
   );

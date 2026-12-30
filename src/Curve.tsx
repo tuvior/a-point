@@ -6,7 +6,7 @@ import { color, type } from './theme';
 import { Text } from './ui';
 import type { ThermoState } from '../modules/thermo-link/src/ThermoLinkModule';
 
-type Props = { cook: NonNullable<ThermoState['cook']>; fahrenheit: boolean; demo: boolean; stale: boolean };
+type Props = { cook: NonNullable<ThermoState['cook']>; fahrenheit: boolean; stale: boolean };
 type Point = [minute: number, degrees: number];
 
 const LINE = 4;
@@ -16,7 +16,7 @@ const EDGE = LINE / 2;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** This cook so far, the target, and where the meat should come out: a dotted line to the likely moment on a bar as wide as the doubt. */
-export function Curve({ cook, fahrenheit, demo, stale }: Props) {
+export function Curve({ cook, fahrenheit, stale }: Props) {
   const [{ w, h }, setSize] = useState({ w: 0, h: 0 });
   const screen = useWindowDimensions();
   const scale = Math.min(screen.fontScale, 1.5);
@@ -84,10 +84,10 @@ export function Curve({ cook, fahrenheit, demo, stale }: Props) {
         ) : null}
       </View>
       <View style={{ height: type.small.lineHeight * scale }}>
-        <Text style={[type.small, styles.soft, styles.float]}>{demo ? 'Start' : when(0)}</Text>
+        <Text style={[type.small, styles.soft, styles.float]}>{when(0)}</Text>
         {mark && markLabel ? (
           <Text numberOfLines={1} style={[type.small, styles.soft, styles.float, markLabel, { textAlign: pinned ? 'right' : 'center' }]}>
-            {next ? (demo ? 'Take out' : when(mark.at)) : `Out${demo ? ' at' : ` ${when(mark.at)},`} ${deg(out![1], fahrenheit)}`}
+            {next ? when(mark.at) : `Out ${when(mark.at)}, ${deg(out![1], fahrenheit)}`}
           </Text>
         ) : null}
       </View>

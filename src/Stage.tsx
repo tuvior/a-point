@@ -44,7 +44,6 @@ export function Stage({ state, meat, core, text, faded, sliceLabel, onSettings, 
           <Text style={type.outside}>{outside == null ? '–' : deg(outside, state.fahrenheit)}</Text>
         </View>
         <View style={styles.tools}>
-          {state.demo ? <Text style={[type.label, styles.demo]}>Demo</Text> : null}
           {state.probeBattery != null ? (
             <View style={styles.battery} accessible accessibilityLabel={`Probe battery ${state.probeBattery} percent`}>
               <Battery percent={state.probeBattery} />
@@ -71,7 +70,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   tools: { flexDirection: 'row', alignItems: 'center', gap: 12, marginRight: -12 },
   battery: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  demo: { backgroundColor: color.cream, color: color.ground, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
   slice: { alignItems: 'center', marginHorizontal: -gutter },
   hidden: { opacity: 0 },
   below: { flexGrow: 1, justifyContent: 'flex-end', marginTop: UNDER_SLICE - 12 },

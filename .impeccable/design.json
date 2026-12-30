@@ -740,8 +740,7 @@
       "Do fade a stale slice to 35%, make the last curve point hollow, replace the outside number with a dash, and name the state: \"Reconnecting\", \"Probe out of range\" or \"No reading\".",
       "Do write labels: state, number, action.",
       "Do put the fix inside the notice that reports the problem.",
-      "Do give a new meat its own outline, crust, fat offset, grain and ramp.",
-      "Do show the Demo tag, and leave clock times out, whenever the data is simulated."
+      "Do give a new meat its own outline, crust, fat offset, grain and ramp."
     ],
     "donts": [
       "Don't use a full blush screen for \"ready\", success or decoration.",

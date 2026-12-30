@@ -8,7 +8,6 @@ export type Phase = 'cooking' | 'ringing' | 'resting' | 'done';
 /** Temperatures are always Celsius here. Durations are milliseconds. */
 export type ThermoState = {
   link: Link;
-  demo: boolean;
   device: string | null;
   found: { address: string; name: string; rssi: number }[];
   fahrenheit: boolean;
@@ -56,8 +55,6 @@ declare class ThermoLinkModule extends NativeModule<{ onState: (state: ThermoSta
   stopCook(): void;
   setFahrenheit(on: boolean): void;
   setEarly(on: boolean): void;
-  startDemo(): void;
-  stopDemo(): void;
   alarmProblems(): AlarmProblem[];
   fix(problem: AlarmProblem | 'bluetooth' | 'permission'): void;
 }
