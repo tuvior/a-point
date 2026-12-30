@@ -1,10 +1,12 @@
-import { Alert, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import Thermo, { AlarmProblem, ThermoState } from '../../modules/thermo-link/src/ThermoLinkModule';
 import { Curve } from '../Curve';
 import { ago, clock, deg, exactly, timeLeft } from '../format';
 import { meatById } from '../meats';
 import { TopNotice } from '../Notices';
+import { Rise } from '../Rise';
 import { Stage } from '../Stage';
 import { color, type } from '../theme';
 import { Button, Text } from '../ui';
@@ -35,28 +37,39 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
     : cook.eta === 'reached' ? ['Almost there', null]
     : ['Estimating time', null];
 
-  const stop = () => {
-    if (done) return Thermo.stopCook();
-    Alert.alert('Stop this cook?', undefined, [
-      { text: 'Keep cooking', style: 'cancel' },
-      { text: 'Stop', style: 'destructive', onPress: () => Thermo.stopCook() },
-    ]);
-  };
+  // The question takes the place of the headline and the buttons, so the slice and the curve stay in view.
+  const [asked, setAsked] = useState(false);
+  const asking = asked && !done;
+  useEffect(() => { if (done) setAsked(false); }, [done]);
+  useEffect(() => {
+    if (!asking) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => { setAsked(false); return true; });
+    return () => back.remove();
+  }, [asking]);
+  const end = resting ? 'Finish' : 'Stop';
 
   return (
     <Stage state={state} meat={meatById(cook.meat)} core={core ?? cook.target} faded={state.stale && core != null} onSettings={onSettings}
       text={core == null ? '' : deg(core, f)}
       sliceLabel={state.stale || state.core == null ? 'No current reading' : `Inside ${deg(state.core, f)}`}>
       <TopNotice state={state} problems={problems} />
-      <View style={styles.words}>
-        <Text style={type.headline}>{headline}</Text>
-        {detail ? <Text style={[type.body, styles.soft]}>{detail}</Text> : null}
-      </View>
+      <Rise key={asking ? 'question' : 'words'} style={styles.words} accessibilityLiveRegion={asking ? 'assertive' : 'none'}>
+        <Text style={type.headline}>{asking ? `${end} this cook?` : headline}</Text>
+        {detail ? <Text style={[type.body, styles.soft]}>{asking ? headline : detail}</Text> : null}
+      </Rise>
       <Curve cook={cook} fahrenheit={f} stale={state.stale} />
-      <View style={styles.row}>
-        <Button title={done ? 'Finish' : 'Change target'} grow onPress={done ? stop : onChange} />
-        <Button title={done ? 'Cook longer' : resting ? 'Finish' : 'Stop'} kind="outline" onPress={done ? onChange : stop} />
-      </View>
+      {asking ? (
+        // The safe answer lies where the finger just was, so a double tap ends nothing.
+        <Rise key="answers" style={styles.row}>
+          <Button title={end} kind="outline" onPress={() => Thermo.stopCook()} />
+          <Button title={resting ? 'Keep resting' : 'Keep cooking'} grow onPress={() => setAsked(false)} />
+        </Rise>
+      ) : (
+        <Rise key="actions" style={styles.row}>
+          <Button title={done ? 'Finish' : 'Change target'} grow onPress={done ? () => Thermo.stopCook() : onChange} />
+          <Button title={done ? 'Cook longer' : end} kind="outline" onPress={done ? onChange : () => setAsked(true)} />
+        </Rise>
+      )}
     </Stage>
   );
 }

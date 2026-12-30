@@ -328,6 +328,10 @@ A 28px rounded track painted with the meat's own ramp across its target range, i
 
 A blush strip with a warning triangle, the problem as a short label in burgundy Body text, and the fix as a dark button inside it (12px radius, 44px high): "Alarm volume is at zero", "Turn up". Only the most important problem shows. A lost reading is not a notice; it takes the headline.
 
+### Questions
+
+There are no dialogs. A question takes the place of the headline and the buttons, with the old headline as its detail: "Stop this cook?" over "8 to 16 min left". The slice and the curve stay. The answer that changes nothing is solid and lies where the finger just was, so a double tap ends nothing; the other is outlined. The back gesture means no.
+
 ### Device Rows
 
 Outlined rows, at least 64px high with an 18px radius. Thermometer name in Label. When there are several, signal strength in words in Small: "Very close", "Nearby", "Far away".
