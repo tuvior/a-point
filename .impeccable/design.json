@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T08:56:48.337Z",
+  "title": "Design System: Meat Thermo",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Burgundy Ground",
+        "canonical": "#4B1020",
+        "tonalRamp": [
+          "#1B0207",
+          "#3F121D",
+          "#692B38",
+          "#8E4C59",
+          "#B46F7B",
+          "#D896A0",
+          "#F1BFC6",
+          "#FFE8EB"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised Burgundy",
+        "canonical": "#64182C",
+        "tonalRamp": [
+          "#1E0006",
+          "#440B1B",
+          "#702336",
+          "#964656",
+          "#BD6978",
+          "#E1919D",
+          "#F8BBC4",
+          "#FFE8EB"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Dusty Line",
+        "canonical": "#A35868",
+        "tonalRamp": [
+          "#1C0107",
+          "#420E1D",
+          "#6C2739",
+          "#924959",
+          "#B96C7B",
+          "#DC93A1",
+          "#F4BDC6",
+          "#FFE8EB"
+        ]
+      },
+      "cream": {
+        "role": "primary",
+        "displayName": "Fat Cream",
+        "canonical": "#FBEDE8",
+        "tonalRamp": [
+          "#0F0A08",
+          "#2A221F",
+          "#4B403C",
+          "#6C605C",
+          "#90837F",
+          "#B4A8A4",
+          "#D4CCC8",
+          "#F2EDEC"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Pink",
+        "canonical": "#EDC3BE",
+        "tonalRamp": [
+          "#150706",
+          "#351C1A",
+          "#5A3835",
+          "#7D5955",
+          "#A27B77",
+          "#C5A19C",
+          "#E2C6C3",
+          "#F8EBE9"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "#F2A7A6",
+        "tonalRamp": [
+          "#1B0204",
+          "#401215",
+          "#6A2C2E",
+          "#8F4D4E",
+          "#B67070",
+          "#D99796",
+          "#F2BFBE",
+          "#FFE9E8"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Blush",
+        "canonical": "#F7B9B5",
+        "tonalRamp": [
+          "#190404",
+          "#3C1716",
+          "#633130",
+          "#885250",
+          "#AE7572",
+          "#D19B98",
+          "#EBC2BF",
+          "#FDE9E8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ABABAB",
+          "#CECECE",
+          "#EEEEEE"
+        ]
+      },
+      "heat-25": {
+        "role": "heat ramp",
+        "displayName": "Heat at 25°C",
+        "canonical": "#661A33",
+        "tonalRamp": [
+          "#1E0008",
+          "#440A1E",
+          "#6F233B",
+          "#95455B",
+          "#BD687D",
+          "#E090A2",
+          "#F7BBC7",
+          "#FFE8EC"
+        ]
+      },
+      "heat-80": {
+        "role": "heat ramp",
+        "displayName": "Heat at 80°C",
+        "canonical": "#7E2233",
+        "tonalRamp": [
+          "#210004",
+          "#490214",
+          "#761A2D",
+          "#9E3F4D",
+          "#C6636F",
+          "#E98C95",
+          "#FFB8BD",
+          "#FFE8E9"
+        ]
+      },
+      "heat-140": {
+        "role": "heat ramp",
+        "displayName": "Heat at 140°C",
+        "canonical": "#9E2C2A",
+        "tonalRamp": [
+          "#220000",
+          "#4C0003",
+          "#800510",
+          "#A83632",
+          "#D15C54",
+          "#F4877D",
+          "#FEBAB3",
+          "#FFE9E6"
+        ]
+      },
+      "heat-200": {
+        "role": "heat ramp",
+        "displayName": "Heat at 200°C",
+        "canonical": "#B93C1F",
+        "tonalRamp": [
+          "#220000",
+          "#480700",
+          "#7A1900",
+          "#AD3112",
+          "#D7583B",
+          "#FA8469",
+          "#FDBCAC",
+          "#FEE9E4"
+        ]
+      },
+      "heat-280": {
+        "role": "heat ramp",
+        "displayName": "Heat at 280°C",
+        "canonical": "#C24A16",
+        "tonalRamp": [
+          "#210000",
+          "#450F00",
+          "#742300",
+          "#A93900",
+          "#D55C2C",
+          "#F8875E",
+          "#FEBCA5",
+          "#FFE9E2"
+        ]
+      },
+      "red-5": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 5°C",
+        "canonical": "#8E0F2B",
+        "tonalRamp": [
+          "#220002",
+          "#4B000F",
+          "#7F0423",
+          "#AA3041",
+          "#D45763",
+          "#F7838A",
+          "#FDB9BB",
+          "#FFE8E8"
+        ]
+      },
+      "red-45": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 45°C",
+        "canonical": "#B3122F",
+        "tonalRamp": [
+          "#220001",
+          "#4B000C",
+          "#81001C",
+          "#B61731",
+          "#E14853",
+          "#FD7F81",
+          "#FFB9B7",
+          "#FFE8E7"
+        ]
+      },
+      "red-51": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 51°C",
+        "canonical": "#CB2C48",
+        "tonalRamp": [
+          "#220002",
+          "#4B0010",
+          "#7F0424",
+          "#B70F39",
+          "#E2455A",
+          "#FE7D86",
+          "#FDB9BB",
+          "#FFE8E9"
+        ]
+      },
+      "red-57": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 57°C",
+        "canonical": "#DB5468",
+        "tonalRamp": [
+          "#210003",
+          "#4A0013",
+          "#800028",
+          "#AE2844",
+          "#D85166",
+          "#FB7F8C",
+          "#FEB9BD",
+          "#FFE8E9"
+        ]
+      },
+      "red-62": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 62°C",
+        "canonical": "#C4766C",
+        "tonalRamp": [
+          "#1D0101",
+          "#430F0C",
+          "#6E2922",
+          "#944B42",
+          "#BB6E64",
+          "#DE958B",
+          "#F6BEB6",
+          "#FFE9E5"
+        ]
+      },
+      "red-68": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 68°C",
+        "canonical": "#A66F60",
+        "tonalRamp": [
+          "#190502",
+          "#3C180E",
+          "#643325",
+          "#885445",
+          "#AE7667",
+          "#D19C8E",
+          "#EBC3B8",
+          "#FDEAE4"
+        ]
+      },
+      "red-82": {
+        "role": "doneness ramp",
+        "displayName": "Red meat at 82°C",
+        "canonical": "#8A5F4C",
+        "tonalRamp": [
+          "#170602",
+          "#381B0E",
+          "#5E3725",
+          "#825845",
+          "#A77A67",
+          "#CBA08D",
+          "#E6C6B8",
+          "#FAEBE4"
+        ]
+      },
+      "pork-5": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 5°C",
+        "canonical": "#D9697A",
+        "tonalRamp": [
+          "#220004",
+          "#4B0015",
+          "#7B0E2D",
+          "#A3384D",
+          "#CC5D6F",
+          "#EF8795",
+          "#FFB8BF",
+          "#FFE8EA"
+        ]
+      },
+      "pork-50": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 50°C",
+        "canonical": "#E28590",
+        "tonalRamp": [
+          "#1F0005",
+          "#460817",
+          "#722031",
+          "#994451",
+          "#C16773",
+          "#E48F99",
+          "#FABAC0",
+          "#FFE8EA"
+        ]
+      },
+      "pork-60": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 60°C",
+        "canonical": "#EDB0AC",
+        "tonalRamp": [
+          "#190404",
+          "#3B1716",
+          "#633230",
+          "#885250",
+          "#AE7572",
+          "#D19B98",
+          "#EBC2BF",
+          "#FDE9E8"
+        ]
+      },
+      "pork-66": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 66°C",
+        "canonical": "#F1CDBF",
+        "tonalRamp": [
+          "#140804",
+          "#331E16",
+          "#573A2F",
+          "#7A5B4F",
+          "#9F7E71",
+          "#C2A397",
+          "#DFC8BF",
+          "#F7ECE7"
+        ]
+      },
+      "pork-75": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 75°C",
+        "canonical": "#EBD3BD",
+        "tonalRamp": [
+          "#120903",
+          "#2F2113",
+          "#513E2C",
+          "#745F4B",
+          "#98826D",
+          "#BBA794",
+          "#DACBBD",
+          "#F4EDE6"
+        ]
+      },
+      "pork-85": {
+        "role": "doneness ramp",
+        "displayName": "Pork at 85°C",
+        "canonical": "#DDBFA2",
+        "tonalRamp": [
+          "#130801",
+          "#32200C",
+          "#553D23",
+          "#785D43",
+          "#9C8065",
+          "#C0A68C",
+          "#DECAB7",
+          "#F6EDE4"
+        ]
+      },
+      "pale-5": {
+        "role": "doneness ramp",
+        "displayName": "Poultry at 5°C",
+        "canonical": "#E58E8C",
+        "tonalRamp": [
+          "#1E0002",
+          "#450C11",
+          "#702528",
+          "#964848",
+          "#BE6B6A",
+          "#E19290",
+          "#F8BCBA",
+          "#FFE8E7"
+        ]
+      },
+      "pale-50": {
+        "role": "doneness ramp",
+        "displayName": "Poultry at 50°C",
+        "canonical": "#EFA79C",
+        "tonalRamp": [
+          "#1B0302",
+          "#40140F",
+          "#692D26",
+          "#8E4F46",
+          "#B57268",
+          "#D8988F",
+          "#F1C1B9",
+          "#FFE9E5"
+        ]
+      },
+      "pale-65": {
+        "role": "doneness ramp",
+        "displayName": "Poultry at 65°C",
+        "canonical": "#F4CBB6",
+        "tonalRamp": [
+          "#150702",
+          "#351D10",
+          "#5A3928",
+          "#7D5A48",
+          "#A27D69",
+          "#C6A290",
+          "#E2C8BA",
+          "#F8ECE5"
+        ]
+      },
+      "pale-74": {
+        "role": "doneness ramp",
+        "displayName": "Poultry at 74°C",
+        "canonical": "#F8E3CC",
+        "tonalRamp": [
+          "#110A03",
+          "#2E2113",
+          "#503F2C",
+          "#72604C",
+          "#96836E",
+          "#B9A894",
+          "#D9CBBD",
+          "#F4EDE6"
+        ]
+      },
+      "pale-90": {
+        "role": "doneness ramp",
+        "displayName": "Poultry at 90°C",
+        "canonical": "#EFD2AC",
+        "tonalRamp": [
+          "#130900",
+          "#322006",
+          "#553D1B",
+          "#785E3C",
+          "#9C815E",
+          "#BFA686",
+          "#DDCBB2",
+          "#F6EDE2"
+        ]
+      },
+      "salmon-5": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 5°C",
+        "canonical": "#EE5A36",
+        "tonalRamp": [
+          "#230000",
+          "#480900",
+          "#791B01",
+          "#AF2E08",
+          "#E14D29",
+          "#FC8365",
+          "#FEBBAA",
+          "#FFE9E3"
+        ]
+      },
+      "salmon-42": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 42°C",
+        "canonical": "#F26F49",
+        "tonalRamp": [
+          "#220000",
+          "#460C00",
+          "#762002",
+          "#AB340A",
+          "#D85831",
+          "#FB8462",
+          "#FEBCA8",
+          "#FFE9E3"
+        ]
+      },
+      "salmon-50": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 50°C",
+        "canonical": "#F68C68",
+        "tonalRamp": [
+          "#210000",
+          "#440F00",
+          "#742402",
+          "#A2401C",
+          "#CA6542",
+          "#ED8E6E",
+          "#FDBCA6",
+          "#FEE9E2"
+        ]
+      },
+      "salmon-57": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 57°C",
+        "canonical": "#F7A98C",
+        "tonalRamp": [
+          "#1D0200",
+          "#421200",
+          "#6D2C10",
+          "#934D33",
+          "#B97155",
+          "#DC987E",
+          "#F4C0AD",
+          "#FFE9E1"
+        ]
+      },
+      "salmon-65": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 65°C",
+        "canonical": "#F3C0A9",
+        "tonalRamp": [
+          "#170601",
+          "#391B0C",
+          "#5F3623",
+          "#835743",
+          "#A97A64",
+          "#CCA08C",
+          "#E7C6B7",
+          "#FBEBE4"
+        ]
+      },
+      "salmon-82": {
+        "role": "doneness ramp",
+        "displayName": "Fish at 82°C",
+        "canonical": "#E3B497",
+        "tonalRamp": [
+          "#170600",
+          "#381C08",
+          "#5E371D",
+          "#82583E",
+          "#A77B60",
+          "#CAA187",
+          "#E6C7B4",
+          "#FAEBE2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "the number in the core of the slice. Scales with slice width: 132 at a slice width of 390."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "\"Take it out\" on the alarm screen only."
+      },
+      "outside": {
+        "displayName": "Outside",
+        "purpose": "the outside temperature, and \"Inside now\" while choosing a target."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the state in one line, such as time left, \"Resting\" or \"Ready to eat\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "the target's name, the Settings title, and the line under Display."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "buttons, chips, segments, setting names and battery."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "the one detail line under a headline, notices, and the words above Outside numbers."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "chart labels, doneness names and signal strength."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "alarm-pulse",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1); scale 1 to 1.05 in 260ms, back in 900ms, 500ms pause, looping",
+        "purpose": "The slice while the alarm rings. Off when animations are off."
+      },
+      {
+        "name": "search-wave",
+        "value": "quadratic ease-out, 2200ms loop; two outlines scaling to 1.32 and 1.6 and fading out",
+        "purpose": "Looking for the thermometer. Off when animations are off."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The main action.",
+      "html": "<button class=\"ds-btn-solid\">Start cooking</button>",
+      "css": ".ds-btn-solid{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;box-sizing:border-box;min-height:60px;padding:12px 22px;border-radius:18px;text-align:center;border:0;background:#FBEDE8;color:#4B1020;}.ds-btn-solid:hover{filter:brightness(1.04)}.ds-btn-solid:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-btn-solid:active{box-shadow:inset 0 0 0 999px #4B102033}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The secondary action.",
+      "html": "<button class=\"ds-btn-outline\">Stop</button>",
+      "css": ".ds-btn-outline{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;box-sizing:border-box;min-height:60px;padding:12px 22px;border-radius:18px;text-align:center;border:2px solid #A35868;background:transparent;color:#FBEDE8;}.ds-btn-outline:hover{filter:brightness(1.04)}.ds-btn-outline:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-btn-outline:active{box-shadow:inset 0 0 0 999px #FBEDE833}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "The action on the blush alarm screen.",
+      "html": "<div class=\"ds-alarm\"><button class=\"ds-btn-dark\">Stop alarm</button></div>",
+      "css": ".ds-btn-dark{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;box-sizing:border-box;min-height:60px;padding:12px 22px;border-radius:18px;text-align:center;border:0;background:#4B1020;color:#FBEDE8;}.ds-btn-dark:hover{filter:brightness(1.04)}.ds-btn-dark:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-btn-dark:active{box-shadow:inset 0 0 0 999px #FBEDE833}.ds-alarm{padding:12px;background:#F7B9B5}.ds-alarm .ds-btn-dark{width:100%}.ds-alarm .ds-btn-dark:focus-visible{outline-color:#4B1020}"
+    },
+    {
+      "name": "Disabled Button",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "Unavailable action; the title names the state.",
+      "html": "<button class=\"ds-btn-disabled\" disabled>Waiting for the probe</button>",
+      "css": ".ds-btn-disabled{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;box-sizing:border-box;min-height:60px;padding:12px 22px;border-radius:18px;text-align:center;border:0;background:#64182C;color:#EDC3BE;}"
+    },
+    {
+      "name": "Meat Chips",
+      "kind": "chip",
+      "refersTo": "meat-chip",
+      "description": "Picks the meat above the slice.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\" aria-label=\"Meat\"><button class=\"ds-chip ds-chip-on\" role=\"radio\" aria-checked=\"true\">Beef</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Burger</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Pork</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;overflow-x:auto;padding:8px;background:#9E2C2A}.ds-chip{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;flex:none;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#4B1020;color:#FBEDE8}.ds-chip-on{background:#FBEDE8;color:#4B1020}.ds-chip:hover{filter:brightness(1.04)}.ds-chip:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-chip:active{box-shadow:inset 0 0 0 999px #FBEDE833}"
+    },
+    {
+      "name": "Doneness Stops",
+      "kind": "chip",
+      "refersTo": "doneness-stop",
+      "description": "Named targets under the slider. Settings segments use the same outline and selected fill.",
+      "html": "<div class=\"ds-stops\"><button class=\"ds-stop\"><span>Rare</span><b>49°</b></button><button class=\"ds-stop ds-stop-on\" aria-pressed=\"true\"><span>Medium rare</span><b>54°</b></button><button class=\"ds-stop\"><span>Medium</span><b>60°</b></button></div>",
+      "css": ".ds-stops{display:flex;flex-wrap:wrap;gap:8px}.ds-stop{box-sizing:border-box;flex-grow:1;min-height:56px;padding:5px 6px;border:2px solid #A35868;border-radius:14px;background:transparent;color:#FBEDE8;text-align:center}.ds-stop span{font-family:Gabarito,system-ui,sans-serif;font-weight:500;font-size:15px;line-height:20px;display:block;color:#EDC3BE}.ds-stop b{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;display:block}.ds-stop-on{background:#FBEDE8;border-color:#FBEDE8;color:#4B1020}.ds-stop-on span{color:#4B1020}.ds-stop:hover{filter:brightness(1.04)}.ds-stop:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-stop:active{box-shadow:inset 0 0 0 999px #FBEDE833}"
+    },
+    {
+      "name": "Target Slider",
+      "kind": "input",
+      "refersTo": "slider-thumb",
+      "description": "The meat's own ramp as a track, with single-degree steps at the ends. Dragging recolours the slice.",
+      "html": "<div class=\"ds-picker\"><button class=\"ds-icon-btn\" aria-label=\"One degree less\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><div class=\"ds-slider\" role=\"slider\" tabindex=\"0\" aria-label=\"Target temperature\" aria-valuemin=\"42\" aria-valuemax=\"74\" aria-valuenow=\"54\" aria-valuetext=\"54°, Medium rare\"><div class=\"ds-slider-track\"></div><div class=\"ds-slider-thumb\"></div></div><button class=\"ds-icon-btn\" aria-label=\"One degree more\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button></div>",
+      "css": ".ds-picker{display:flex;align-items:center;gap:12px}.ds-icon-btn{box-sizing:border-box;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:16px;background:#64182C;color:#FBEDE8;display:flex;align-items:center;justify-content:center}.ds-icon-btn:hover{filter:brightness(1.04)}.ds-icon-btn:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}.ds-icon-btn:active{box-shadow:inset 0 0 0 999px #FBEDE844}.ds-slider{position:relative;flex:1;height:56px;border-radius:16px}.ds-slider-track{position:absolute;inset:14px 0;border-radius:14px;background:linear-gradient(90deg,#b0122f,#b71633,#c72844,#d34058,#d65b69,#c4766c,#b07164,#a26d5d,#9a6857)}.ds-slider-thumb{box-sizing:border-box;position:absolute;top:3px;left:calc((100% - 44px)*.375);width:44px;height:50px;border-radius:16px;background:#FFFFFF;border:6px solid #4B1020}.ds-slider:hover{cursor:grab}.ds-slider:active{cursor:grabbing}.ds-slider:focus-visible{outline:3px solid #F2A7A6;outline-offset:3px}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "A problem that could cost the alarm, with the fix inside.",
+      "html": "<div class=\"ds-notice\" role=\"status\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4L21 19.5H3ZM12 10v4M12 16.9v.1\"/></svg><p>Alarm volume is at zero</p><button class=\"ds-notice-action\">Turn up</button></div>",
+      "css": ".ds-notice{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:18px;background:#F7B9B5;color:#4B1020}.ds-notice svg{flex:none}.ds-notice p{font-family:Gabarito,system-ui,sans-serif;font-weight:500;font-size:17px;line-height:23px;margin:0;flex:1}.ds-notice-action{font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:18px;line-height:23px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#4B1020;color:#FBEDE8}.ds-notice-action:hover{filter:brightness(1.04)}.ds-notice-action:focus-visible{outline:3px solid #4B1020;outline-offset:3px}.ds-notice-action:active{box-shadow:inset 0 0 0 999px #FBEDE833}"
+    },
+    {
+      "name": "Slice in the Heat Field",
+      "kind": "custom",
+      "description": "Signature. Core colour and number are the reading; the two bands are the outside temperature (here 54° inside, 180° outside).",
+      "html": "<div class=\"ds-slice\" role=\"img\" aria-label=\"Inside 54°\"><svg viewBox=\"-195 -150 390 300\" aria-hidden=\"true\"><path d=\"M-204.0 -81.6C-187.9 -111.5 -163.2 -146.4 -129.2 -160.5C-95.2 -174.5 -43.1 -163.7 0.0 -165.9C43.1 -168.2 93.4 -185.9 129.2 -174.1C165.0 -162.3 198.8 -126.5 214.9 -95.2C231.0 -63.9 234.4 -16.3 225.8 13.6C217.1 43.5 187.2 68.9 163.2 84.3C139.2 99.7 106.5 94.7 81.6 106.1C56.7 117.4 43.1 141.0 13.6 152.3C-15.9 163.7 -61.2 180.4 -95.2 174.1C-129.2 167.7 -168.6 140.1 -190.4 114.2C-212.2 88.4 -223.5 51.7 -225.8 19.0C-228.0 -13.6 -220.1 -51.7 -204.0 -81.6Z\" fill=\"#b03723\"/><path d=\"M-161.3 -64.5C-148.5 -88.2 -129.0 -115.7 -102.1 -126.8C-75.3 -138.0 -34.0 -129.4 0.0 -131.2C34.0 -132.9 73.8 -146.9 102.1 -137.6C130.4 -128.3 157.1 -100.0 169.8 -75.3C182.6 -50.5 185.3 -12.9 178.4 10.8C171.6 34.4 148.0 54.5 129.0 66.6C110.0 78.8 84.2 74.9 64.5 83.8C44.8 92.8 34.0 111.4 10.8 120.4C-12.5 129.4 -48.4 142.6 -75.3 137.6C-102.1 132.6 -133.3 110.7 -150.5 90.3C-167.7 69.9 -176.7 40.9 -178.4 15.0C-180.2 -10.8 -174.0 -40.8 -161.3 -64.5Z\" fill=\"#FBEDE8\"/><path d=\"M-150.0 -60.0C-138.2 -82.0 -120.0 -107.7 -95.0 -118.0C-70.0 -128.3 -31.7 -120.3 0.0 -122.0C31.7 -123.7 68.7 -136.7 95.0 -128.0C121.3 -119.3 146.2 -93.0 158.0 -70.0C169.8 -47.0 172.3 -12.0 166.0 10.0C159.7 32.0 137.7 50.7 120.0 62.0C102.3 73.3 78.3 69.7 60.0 78.0C41.7 86.3 31.7 103.7 10.0 112.0C-11.7 120.3 -45.0 132.7 -70.0 128.0C-95.0 123.3 -124.0 103.0 -140.0 84.0C-156.0 65.0 -164.3 38.0 -166.0 14.0C-167.7 -10.0 -161.8 -38.0 -150.0 -60.0Z\" fill=\"#5E2E22\"/><path d=\"M-141.8 -56.7C-130.6 -77.5 -113.4 -101.7 -89.8 -111.5C-66.1 -121.3 -29.9 -113.7 0.0 -115.3C29.9 -116.9 64.9 -129.2 89.8 -121.0C114.7 -112.8 138.1 -87.9 149.3 -66.1C160.5 -44.4 162.9 -11.3 156.9 9.4C150.9 30.2 130.1 47.9 113.4 58.6C96.7 69.3 74.0 65.8 56.7 73.7C39.4 81.6 29.9 98.0 9.4 105.8C-11.0 113.7 -42.5 125.4 -66.1 121.0C-89.8 116.5 -117.2 97.3 -132.3 79.4C-147.4 61.4 -155.3 35.9 -156.9 13.2C-158.4 -9.4 -152.9 -35.9 -141.8 -56.7Z\" fill=\"#8e614f\"/><path d=\"M-131.3 -52.5C-120.9 -71.8 -105.0 -94.2 -83.1 -103.3C-61.3 -112.3 -27.7 -105.3 0.0 -106.8C27.7 -108.2 60.1 -119.6 83.1 -112.0C106.2 -104.4 127.9 -81.4 138.3 -61.3C148.6 -41.1 150.8 -10.5 145.3 8.8C139.7 28.0 120.5 44.3 105.0 54.3C89.5 64.2 68.5 61.0 52.5 68.3C36.5 75.5 27.7 90.7 8.8 98.0C-10.2 105.3 -39.4 116.1 -61.3 112.0C-83.1 107.9 -108.5 90.1 -122.5 73.5C-136.5 56.9 -143.8 33.3 -145.3 12.3C-146.7 -8.8 -141.6 -33.3 -131.3 -52.5Z\" fill=\"#9e6a5a\"/><path d=\"M-120.8 -48.3C-111.2 -66.0 -96.6 -86.7 -76.5 -95.0C-56.4 -103.3 -25.5 -96.9 0.0 -98.2C25.5 -99.6 55.3 -110.0 76.5 -103.0C97.7 -96.1 117.7 -74.9 127.2 -56.4C136.7 -37.8 138.7 -9.7 133.6 8.1C128.5 25.8 110.8 40.8 96.6 49.9C82.4 59.0 63.1 56.1 48.3 62.8C33.5 69.5 25.5 83.5 8.1 90.2C-9.4 96.9 -36.2 106.8 -56.4 103.0C-76.5 99.3 -99.8 82.9 -112.7 67.6C-125.6 52.3 -132.3 30.6 -133.6 11.3C-135.0 -8.1 -130.3 -30.6 -120.8 -48.3Z\" fill=\"#b37265\"/><path d=\"M-109.5 -43.8C-100.9 -59.9 -87.6 -78.6 -69.3 -86.1C-51.1 -93.7 -23.1 -87.8 0.0 -89.1C23.1 -90.3 50.1 -99.8 69.3 -93.4C88.6 -87.1 106.7 -67.9 115.3 -51.1C124.0 -34.3 125.8 -8.8 121.2 7.3C116.6 23.4 100.5 37.0 87.6 45.3C74.7 53.5 57.2 50.9 43.8 56.9C30.4 63.0 23.1 75.7 7.3 81.8C-8.5 87.8 -32.9 96.8 -51.1 93.4C-69.3 90.0 -90.5 75.2 -102.2 61.3C-113.9 47.5 -120.0 27.7 -121.2 10.2C-122.4 -7.3 -118.1 -27.7 -109.5 -43.8Z\" fill=\"#cd686a\"/><path d=\"M-97.5 -39.0C-89.8 -53.3 -78.0 -70.0 -61.8 -76.7C-45.5 -83.4 -20.6 -78.2 0.0 -79.3C20.6 -80.4 44.6 -88.8 61.8 -83.2C78.9 -77.6 95.0 -60.5 102.7 -45.5C110.4 -30.5 112.0 -7.8 107.9 6.5C103.8 20.8 89.5 32.9 78.0 40.3C66.5 47.7 50.9 45.3 39.0 50.7C27.1 56.1 20.6 67.4 6.5 72.8C-7.6 78.2 -29.3 86.2 -45.5 83.2C-61.8 80.2 -80.6 67.0 -91.0 54.6C-101.4 42.3 -106.8 24.7 -107.9 9.1C-109.0 -6.5 -105.2 -24.7 -97.5 -39.0Z\" fill=\"#d84d63\"/><path d=\"M-84.0 -33.6C-77.4 -45.9 -67.2 -60.3 -53.2 -66.1C-39.2 -71.9 -17.7 -67.4 0.0 -68.3C17.7 -69.3 38.5 -76.5 53.2 -71.7C67.9 -66.8 81.9 -52.1 88.5 -39.2C95.1 -26.3 96.5 -6.7 93.0 5.6C89.4 17.9 77.1 28.4 67.2 34.7C57.3 41.1 43.9 39.0 33.6 43.7C23.3 48.3 17.7 58.1 5.6 62.7C-6.5 67.4 -25.2 74.3 -39.2 71.7C-53.2 69.1 -69.4 57.7 -78.4 47.0C-87.4 36.4 -92.0 21.3 -93.0 7.8C-93.9 -5.6 -90.6 -21.3 -84.0 -33.6Z\" fill=\"#d34058\"/><path d=\"M-138 -30q12 -10 18 -28M112 -92q14 12 32 14M-112 88q22 8 38 -2M126 34q14 -8 20 -24M-22 -108q20 8 42 0\" fill=\"none\" stroke=\"#FBEDE8\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"/></svg><span>54°</span></div>",
+      "css": ".ds-slice{position:relative;width:100%;max-width:390px;aspect-ratio:390/300;overflow:hidden;background:#94292d;container-type:inline-size}.ds-slice svg{position:absolute;inset:0;width:100%;height:100%}.ds-slice span{font-family:Gabarito,system-ui,sans-serif;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:7%;font-weight:800;font-size:33.85cqw;line-height:1.06;letter-spacing:-5px;color:#FFFFFF}"
+    },
+    {
+      "name": "Curve",
+      "kind": "custom",
+      "description": "Signature. Solid is measured, dotted is expected, and the bar is as wide as the doubt.",
+      "html": "<div class=\"ds-curve\" role=\"img\" aria-label=\"Temperature curve. Now 28°, target 54°, take out at 39°\"><span>Target 54°</span><svg viewBox=\"0 0 360 150\" aria-hidden=\"true\"><path d=\"M0 2H360\" stroke=\"#A35868\" stroke-width=\"2\"/><path d=\"M233 48H352\" stroke=\"#A35868\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M216 80Q254 58 292 48\" fill=\"none\" stroke=\"#F2A7A6\" stroke-width=\"4\" stroke-dasharray=\".1 9\" stroke-linecap=\"round\"/><circle cx=\"292\" cy=\"48\" r=\"6\" fill=\"#FBEDE8\"/><path d=\"M2 146H45C105 146 145 114 216 80\" fill=\"none\" stroke=\"#F2A7A6\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"216\" cy=\"80\" r=\"8\" fill=\"#FFFFFF\"/></svg><div><span>18:05</span><span>18:46</span></div></div>",
+      "css": ".ds-curve{padding:8px 0;background:#4B1020;color:#EDC3BE;font-family:Gabarito,system-ui,sans-serif;font-weight:500;font-size:15px;line-height:20px;}.ds-curve svg{display:block;width:100%;height:auto;margin:3px 0 6px}.ds-curve div{display:flex;justify-content:space-between;padding-right:50px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Doneness Plate",
+    "overview": "The meat is the interface. One whole slice, drawn like the doneness plates in a cookbook, shows how done the inside is, and the air around it shows how hot the oven or grill is. The inside temperature sits in the core of the slice as the largest thing on the screen, so it reads from across the kitchen.\n\nEverything is flat colour with a hard edge. Stepped rings run from burgundy through rose to brown, a cream fat line closes the slice, and two bands of heat follow its outline on a deep burgundy ground. Each meat has its own silhouette, crust and colour ramp. The rest of the interface is quiet: one typeface, cream actions, thin outlines. The design refuses the dark ring gauge that thermometer apps usually ship.\n\nThe voice is short labels: a state, a number, an action. \"Resting\", \"Climbing to 54°\", \"Change target\". The drawing carries the nuance: a range is a bar, an old reading is faded or hollow.\n\nConcept seed: 0d5f0782190df4e2, whole slice.",
+    "keyCharacteristics": [
+      "A full-width slice carries the inside temperature, and its colour comes from the reading.",
+      "The heat field around the slice carries the outside temperature.",
+      "Flat stepped colour with no shadows.",
+      "Gabarito throughout, in three weights.",
+      "A full blush screen means one thing: take it out now.",
+      "Estimates are drawn as ranges, and stale readings are faded or hollow.",
+      "Copy is short labels."
+    ],
+    "rules": [
+      {
+        "name": "The Take It Out Rule",
+        "body": "A full blush screen means \"take it out now\". It never means \"ready to eat\": resting and ready stay on Burgundy Ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Colour Rule",
+        "body": "Doneness and heat colours come from a temperature through a ramp. They are never picked by hand to decorate a control or a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Best Ink Rule",
+        "body": "The number on a live slice is White or Burgundy Ground, whichever has more contrast with the core colour at that moment. On a faded slice it takes the ink of the screen behind it: Fat Cream on the ground, Burgundy Ground on blush.",
+        "section": "colors"
+      },
+      {
+        "name": "The Short Label Rule",
+        "body": "Text is a state, a number or an action. A headline gets at most one detail line, and none when there is nothing to add (\"Almost there\", \"Not getting hotter\"). Labels take no full stop. No disclaimers, advice or food safety notes.",
+        "section": "typography"
+      },
+      {
+        "name": "The About Rule",
+        "body": "Time left is a rounded range or carries \"about\" or \"at least\": \"Take out in 2 to 17 min\", \"Take out in about 11 min\". The clock time carries \"around\". One word is enough; no sentence explains the estimate.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "Surfaces are flat fills with hard edges. The one gradient is the slider track, because there it is a scale of temperatures.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do make the inside temperature the largest thing on the cooking and alarm screens.",
+      "Do pair every colour state with a word or a number. The slice carries its number, the heat field its outside temperature, the blush screen \"Take it out\".",
+      "Do draw an uncertain time as a range: a bar as wide as the doubt, with dots leading to the likely moment.",
+      "Do fade a stale slice to 35%, make the last curve point hollow, replace the outside number with a dash, and name the state: \"Reconnecting\", \"Probe out of range\" or \"No reading\".",
+      "Do write labels: state, number, action.",
+      "Do put the fix inside the notice that reports the problem.",
+      "Do give a new meat its own outline, crust, fat offset, grain and ramp.",
+      "Do show the Demo tag, and leave clock times out, whenever the data is simulated."
+    ],
+    "donts": [
+      "Don't use a full blush screen for \"ready\", success or decoration.",
+      "Don't add disclaimers, advice, food safety notes, or text that explains what the screen already shows.",
+      "Don't draw the dotted forecast without its range bar, or keep it when readings are stale.",
+      "Don't add shadows, or gradients that do not show a temperature scale.",
+      "Don't put a ring gauge or dial around the temperature.",
+      "Don't set text in Dusty Line (#A35868). It has 3.0:1 contrast on the ground; use Soft Pink (#EDC3BE).",
+      "Don't add a second typeface."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "c1b0eef807fcc612a32fe47ca82a38da38ed1439e21a9a33920f0430951588cb"
+  }
+}
