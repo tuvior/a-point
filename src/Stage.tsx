@@ -46,7 +46,7 @@ export function Stage({ state, meat, core, text, faded, sliceLabel, onSettings, 
         <View style={styles.corner}>
           {missing ? blocked ? null : (
             <View accessible accessibilityLiveRegion="polite">
-              <Text style={type.title}>{state.link === 'connected' ? 'No reading' : 'Connecting'}</Text>
+              <Text style={type.title}>{state.link === 'connected' && state.quietFor != null ? 'No reading' : 'Connecting'}</Text>
               {state.link === 'connected' ? null : <Text style={[type.body, styles.soft]}>Shake the handle</Text>}
             </View>
           ) : state.outside == null ? null : (
