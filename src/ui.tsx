@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text as RNText, TextProps, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { color, type } from './theme';
 
 export function Text(props: TextProps) {
@@ -13,13 +13,22 @@ const icons = {
   minus: 'M5 12h14',
   plus: 'M5 12h14M12 5v14',
   warning: 'M12 4L21 19.5H3ZM12 10v4M12 16.9v.1',
-  battery: 'M3 8.5h15v7H3ZM21 11v2',
 } as const;
 
 export function Icon({ name, size = 24, tint = color.cream }: { name: keyof typeof icons; size?: number; tint?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={tint} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
       <Path d={icons[name]} />
+    </Svg>
+  );
+}
+
+/** A battery filled to its charge. */
+export function Battery({ percent }: { percent: number }) {
+  return (
+    <Svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke={color.cream} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <Path d="M2 6.5h17v11H2ZM22 11v2" />
+      <Rect x={4.4} y={8.9} width={Math.max(1, (12.2 * percent) / 100)} height={6.2} fill={color.cream} stroke="none" />
     </Svg>
   );
 }

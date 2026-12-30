@@ -8,8 +8,8 @@ import { color, heatRamp, inkOn, rampColor, type } from './theme';
 const f = (n: number) => n.toFixed(1);
 
 /** A smooth closed outline through the points, scaled around the centre. */
-function outline(points: Meat['shape'], scale: number, dx = 0, dy = 0) {
-  const p = points.map(([x, y]) => [x * scale + dx, y * scale + dy]);
+function outline(points: Meat['shape'], scale: number, dx = 0, dy = 0, scaleY = scale) {
+  const p = points.map(([x, y]) => [x * scale + dx, y * scaleY + dy]);
   const n = p.length;
   let d = `M${f(p[0][0])} ${f(p[0][1])}`;
   for (let i = 0; i < n; i++) {
@@ -83,22 +83,24 @@ export function Searching({ meat, width, active, children }: { meat: Meat; width
   );
   return (
     <View style={{ width, height: width * SLICE_RATIO }}>
-      {active ? <>{ring(1.6, '#7E2233')}{ring(1.32, '#B0352A')}</> : null}
+      {active ? <>{ring(1.6, rampColor(heatRamp, 80))}{ring(1.32, rampColor(heatRamp, 180))}</> : null}
       {children}
     </View>
   );
 }
 
-/** The air around the meat, in two steps that follow its outline. */
-export function HeatField({ meat, outside, width, centerY, height }: { meat: Meat; outside: number | null; width: number; centerY: number; height: number }) {
+/** The air around the meat, in two steps that follow its outline. Both end just under the slice, so no words straddle an edge. */
+export function HeatField({ meat, outside, width, slice, centerY, height }: { meat: Meat; outside: number | null; width: number; slice: number; centerY: number; height: number }) {
   const u = width / 390;
+  const k = slice / width;
+  const lowest = Math.max(...meat.shape.map((p) => p[1]));
   const near = rampColor(heatRamp, outside ?? 25);
   const far = rampColor(heatRamp, 25 + ((outside ?? 25) - 25) * 0.62);
   return (
     <Svg style={StyleSheet.absoluteFill} width={width} height={height} viewBox={`-195 ${-centerY / u} 390 ${height / u}`} pointerEvents="none">
       <Path d={`M-210 ${-centerY / u - 10}H210V0H-210Z`} fill={far} />
-      <Path d={outline(meat.shape, 1.72)} fill={far} />
-      <Path d={outline(meat.shape, 1.36)} fill={near} />
+      <Path d={outline(meat.shape, 1.72, 0, (1.2 - 1.72) * lowest * k + 18 * k, 1.72 * k)} fill={far} />
+      <Path d={outline(meat.shape, 1.36 * k, 0, 0, 1.2 * k)} fill={near} />
     </Svg>
   );
 }

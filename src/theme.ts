@@ -3,9 +3,9 @@ import { TextStyle } from 'react-native';
 export const color = {
   ground: '#4B1020',
   raised: '#64182C',
-  line: '#A35868',
+  line: '#A85D6D',
   cream: '#FBEDE8',
-  soft: '#EDC3BE', // secondary text on ground, 8:1
+  soft: '#EDC3BE', // secondary text on ground, 9:1
   rose: '#F2A7A6',
   blush: '#F7B9B5',
   white: '#FFFFFF',

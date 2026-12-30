@@ -7,6 +7,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** Everything the app says outside its own screen. */
@@ -62,20 +64,26 @@ class Notices(private val context: Context) {
     return "${degrees(core, f)}, $goal" to eta
   }
 
-  /** The same three shapes the screen uses: one figure, a range, or only the lower end. */
+  /** The same three shapes and the same rounding as timeLeft in src/format.ts. */
   private fun range(e: Eta.Ready, now: Long): String {
-    val from = (e.from - now) / 60_000.0
-    val to = (e.to - now) / 60_000.0
+    val likely = step(e.at - now)
+    val from = step(e.from - now)
+    val to = step(e.to - now)
     return when {
-      to - from <= maxOf(3.0, (e.at - now) / 60_000.0 * 0.35) -> "Take out in about ${duration(e.at - now)}"
-      to > from * 3 && to > 20 -> "At least ${duration(e.from - now)} left"
-      else -> "Take out in ${duration(e.from - now)} to ${duration(e.to - now)}"
+      to - from <= maxOf(3.0, likely * 0.35) -> "About ${roughly(likely) { it.roundToInt() }} left"
+      to > from * 3 && to > 20 -> "At least ${roughly(from) { floor(it).toInt() }} left"
+      to < 60 -> "$from to $to min left"
+      else -> "${if (from < 60) "$from min" else hours(from) { floor(it).toInt() }} to ${hours(to) { ceil(it).toInt() }} h left"
     }
   }
 
-  private fun duration(ms: Long): String {
-    val m = (ms / 60_000.0).let { if (it >= 20) (it / 5).roundToInt() * 5 else it.roundToInt().coerceAtLeast(1) }
-    return if (m < 60) "$m min" else if (m % 60 == 0) "${m / 60} h" else "${m / 60} h ${m % 60} min"
+  private fun step(ms: Long) = (ms / 60_000.0).let { if (it >= 20) (it / 5).roundToInt() * 5 else it.roundToInt().coerceAtLeast(1) }
+
+  private fun roughly(m: Int, round: (Double) -> Int) = if (m < 60) "$m min" else "${hours(m, round)} h"
+
+  private fun hours(m: Int, round: (Double) -> Int): String {
+    val halves = round(m / 30.0)
+    return "${if (halves >= 2) "${halves / 2}" else ""}${if (halves % 2 == 1) "½" else ""}"
   }
 
   fun alarm(c: Cook, f: Boolean) {

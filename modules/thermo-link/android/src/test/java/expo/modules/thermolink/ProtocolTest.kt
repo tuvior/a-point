@@ -29,6 +29,7 @@ class ProtocolTest {
     val inside = FrameParser.parse(probe, hex("01 01 16 09 DE 34"))!!.probes.single()
     assertEquals(25.26, inside.core!!, 1e-9)
     assertNull(inside.ambient)
+    assertEquals(52, inside.batteryPercent)
     val outside = FrameParser.parse(probe, hex("02 09 A9 4F 94 B5"))!!.probes.single()
     assertEquals(24.73, outside.ambient!!, 1e-9)
     assertNull(outside.core)

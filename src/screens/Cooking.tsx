@@ -27,7 +27,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
     : resting ? ['Resting', `Climbing to ${deg(cook.target, f)}`]
     : cook.fellShortAt != null && cook.eta !== 'ready' ? ['Put it back in', `It stopped at ${deg(cook.fellShortAt, f)}`]
     : cook.eta === 'ready' && cook.remaining != null
-      ? [timeLeft(cook.remaining, cook.soonest!, cook.latest!), `At ${deg(cook.takeOutAt, f)}${state.demo ? '' : `, around ${at(cook.remaining)}`}`]
+      ? [timeLeft(cook.remaining, cook.soonest!, cook.latest!), `Take out at ${deg(cook.takeOutAt, f)}${state.demo ? '' : `, around ${at(cook.remaining)}`}`]
     : cook.eta === 'steady' ? ['Not getting hotter', null]
     : cook.eta === 'reached' ? ['Almost there', null]
     : ['Estimating time', null];

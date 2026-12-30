@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { PanResponder, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { deg } from './format';
 import { doneness, Meat, meats } from './meats';
@@ -9,13 +9,20 @@ import { IconButton, Text } from './ui';
 type Props = { meat: Meat; target: number; fahrenheit: boolean; onMeat: (m: Meat) => void; onTarget: (celsius: number) => void };
 
 export function MeatChips({ meat, onMeat }: Pick<Props, 'meat' | 'onMeat'>) {
+  const row = useRef<ComponentRef<typeof ScrollView>>(null);
+  const spots = useRef<Record<string, { x: number; width: number }>>({});
+  const { width, fontScale } = useWindowDimensions();
+  useEffect(() => {
+    const spot = spots.current[meat.id];
+    if (spot) row.current?.scrollTo({ x: spot.x + spot.width / 2 - width / 2 });
+  }, [meat.id, width]);
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.bleed} accessibilityRole="radiogroup">
+    <ScrollView ref={row} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.bleed} accessibilityRole="radiogroup">
       {meats.map((m) => {
         const on = m.id === meat.id;
         return (
-          <Pressable key={m.id} onPress={() => onMeat(m)} accessibilityRole="radio" accessibilityState={{ checked: on }}
-            android_ripple={{ color: '#FBEDE833' }} style={[styles.chip, on && styles.chipOn]}>
+          <Pressable key={m.id} onLayout={(e) => { spots.current[m.id] = e.nativeEvent.layout; }} onPress={() => onMeat(m)} accessibilityRole="radio" accessibilityState={{ checked: on }}
+            android_ripple={{ color: '#FBEDE833' }} style={[styles.chip, { paddingHorizontal: 16 / fontScale }, on && styles.chipOn]}>
             <Text style={[type.label, on && { color: color.ground }]}>{m.name}</Text>
           </Pressable>
         );
@@ -49,6 +56,8 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
     });
   }, []);
 
+  // Large text does not fit four in a row. Two and two reads better than three and one.
+  const pairs = useWindowDimensions().fontScale > 1.1 && meat.stops.length === 4;
   const x = width ? ((target - meat.min) / (meat.max - meat.min)) * (width - THUMB) : 0;
   const stops = Array.from({ length: 9 }, (_, i) => i / 8);
   return (
@@ -78,7 +87,7 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
           const on = doneness(meat, target) === s.name;
           return (
             <Pressable key={s.name} onPress={() => set(s.at)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${s.name}, ${deg(s.at, fahrenheit)}`}
-              android_ripple={{ color: '#FBEDE833' }} style={[styles.stop, on && styles.stopOn]}>
+              android_ripple={{ color: '#FBEDE833' }} style={[styles.stop, pairs && styles.half, on && styles.stopOn]}>
               <Text style={[type.small, styles.stopText, { color: on ? color.ground : color.soft }]}>{s.name}</Text>
               <Text style={[type.label, styles.stopText, on && { color: color.ground }]}>{deg(s.at, fahrenheit)}</Text>
             </Pressable>
@@ -92,7 +101,7 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
 const styles = StyleSheet.create({
   bleed: { marginHorizontal: -gutter, flexGrow: 0 },
   chips: { gap: 8, paddingHorizontal: gutter },
-  chip: { minHeight: 48, paddingHorizontal: 20, borderRadius: 14, backgroundColor: color.ground, justifyContent: 'center', overflow: 'hidden' },
+  chip: { minHeight: 48, borderRadius: 14, backgroundColor: color.ground, justifyContent: 'center', overflow: 'hidden' },
   chipOn: { backgroundColor: color.cream },
   picker: { gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -100,6 +109,7 @@ const styles = StyleSheet.create({
   thumb: { position: 'absolute', width: THUMB, height: 50, borderRadius: 16, backgroundColor: color.white, borderWidth: 6, borderColor: color.ground },
   stops: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   stop: { flexGrow: 1, minHeight: 56, borderWidth: 2, borderColor: color.line, borderRadius: 14, paddingHorizontal: 6, paddingVertical: 5, justifyContent: 'center', overflow: 'hidden' },
+  half: { flexBasis: '45%' },
   stopOn: { backgroundColor: color.cream, borderColor: color.cream },
   stopText: { textAlign: 'center' },
 });

@@ -6,9 +6,9 @@ Worked out on 2026-12-30 from the signals of the real probe, ID 5215413. It is n
 
 - It never accepts a connection. It advertises about once a second, alternating two frames.
 - Service UUID `b7ff26b2-e7bd-11e6-bf01-fe55135034f3`, manufacturer id `0x000F`, 6 bytes of data. All values are big-endian.
-- `01 ?? ?? T T ??`: inside temperature, signed hundredths of a degree Celsius. Confirmed by holding the tip in a hand.
+- `01 ?? ?? T T pct`: inside temperature, signed hundredths of a degree Celsius. Confirmed by holding the tip in a hand. The last byte is probably the battery percentage: it went from 53 to 51 in the first three minutes and was at 50 twelve minutes later. Not yet compared with a full charge.
 - `02 A A id id id`: outside temperature in the same unit, then the printed probe ID. Confirmed by holding the handle.
-- Unknown: bytes 1 and 2 of the first frame move between `0116`, `0119` and `011C`. Its last byte went from `35` to `33` in three minutes and could be the battery. The app shows neither.
+- Unknown: bytes 1 and 2 of the first frame. They were `0116` to `011C` at first and `0006` to `000A` twelve minutes later.
 - The Bluetooth address ends in the probe ID.
 - Only room and hand temperature have been measured, so the scale is not confirmed at cooking temperatures.
 

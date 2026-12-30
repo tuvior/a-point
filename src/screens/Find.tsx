@@ -46,7 +46,7 @@ export function Find({ state }: { state: ThermoState }) {
                 {only ? null : <Text style={[type.small, styles.soft]}>{d.rssi > -65 ? 'Very close' : d.rssi > -85 ? 'Nearby' : 'Far away'}</Text>}
               </Pressable>
             )) : (
-              <Text style={[type.body, styles.soft]}>Move the probe to turn it on</Text>
+              <Text style={[type.body, styles.soft, styles.under]}>Move the probe to turn it on</Text>
             )}
           </>
         )}
@@ -62,5 +62,6 @@ const styles = StyleSheet.create({
   slice: { flex: 1, minHeight: 330, alignItems: 'center', justifyContent: 'center', marginHorizontal: -gutter },
   body: { gap: 16 },
   soft: { color: color.soft },
+  under: { marginTop: -12 },
   device: { minHeight: 64, borderRadius: 18, borderWidth: 2, borderColor: color.line, paddingHorizontal: 18, justifyContent: 'center', overflow: 'hidden' },
 });

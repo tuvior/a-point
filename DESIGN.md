@@ -4,7 +4,7 @@ description: The meat is the interface. A cookbook doneness plate that recolours
 colors:
   ground: "#4B1020"
   raised: "#64182C"
-  line: "#A35868"
+  line: "#A85D6D"
   cream: "#FBEDE8"
   soft: "#EDC3BE"
   rose: "#F2A7A6"
@@ -130,7 +130,7 @@ components:
     textColor: "{colors.cream}"
     typography: "{typography.label}"
     rounded: "{rounded.choice}"
-    padding: "0 20px"
+    padding: "0 16px"
     height: "48px"
   meat-chip-selected:
     backgroundColor: "{colors.cream}"
@@ -223,7 +223,7 @@ A warm, dark burgundy kitchen with cream for action, and data colours taken from
 ### Neutral
 
 - **Raised Burgundy** (#64182C): filled icon buttons and disabled buttons.
-- **Dusty Line** (#A35868): 2px outlines of unselected choices and secondary buttons, the target line, and the bar that shows how uncertain the take-out time is. Use it for lines and bars, not for text.
+- **Dusty Line** (#A85D6D): 2px outlines of unselected choices and secondary buttons, the target line, and the bar that shows how uncertain the take-out time is. Use it for lines and bars, not for text.
 - **Soft Pink** (#EDC3BE): secondary text on the ground (9.4:1).
 - **White** (#FFFFFF): the slider thumb, the live point on the curve, and the core number on dark meat.
 
@@ -260,9 +260,9 @@ One rounded, sturdy family does everything. The three weights are embedded in th
 
 - **Hero** (800, 132/140, -5): the number in the core of the slice. Scales with slice width: 132 at a slice width of 390.
 - **Display** (800, 64/68, -1.5): "Take it out" on the alarm screen only.
-- **Outside** (700, 44/48, -1): the outside temperature, and "Inside now" while choosing a target.
+- **Outside** (700, 44/48, -1): the outside temperature, and the target while choosing it.
 - **Headline** (700, 32/37): the state in one line, such as time left, "Resting" or "Ready to eat".
-- **Title** (700, 24/29): the target's name, the Settings title, and the line under Display.
+- **Title** (700, 24/29): the target's doneness under the word "Target", the Settings title, and the line under Display.
 - **Label** (700, 18/23): buttons, chips, segments, setting names and battery.
 - **Body** (500, 17/23): the one detail line under a headline, notices, and the words above Outside numbers.
 - **Small** (500, 15/20): chart labels, doneness names and signal strength.
@@ -273,13 +273,13 @@ System font scaling is honoured up to 1.5 times. Display stops at 1.2, and the h
 
 **The Short Label Rule.** Text is a state, a number or an action. A headline gets at most one detail line, and none when there is nothing to add ("Almost there", "Not getting hotter"). Labels take no full stop. No disclaimers, advice or food safety notes.
 
-**The About Rule.** Time left is a rounded range or carries "about" or "at least": "Take out in 2 to 17 min", "Take out in about 11 min". The clock time carries "around". One word is enough; no sentence explains the estimate.
+**The About Rule.** Time left is a rounded range or carries "about" or "at least": "2 to 17 min left", "About 11 min left", "1 to 2½ h left". From an hour on, half hours are the finest step. It fits on one line. The clock time carries "around". One word is enough; no sentence explains the estimate.
 
 ## Layout
 
 Android phone, portrait, one column. The gutter is 24px, and the slice, the heat field and the meat chip row break out of it to the screen edges.
 
-The cooking and choosing screens share one frame, the Stage. Outside temperature is top left, with demo tag, probe battery and settings top right. The slice sits below, and words, controls and actions are pushed to the bottom, within reach of the thumb. Slice width is the screen width, capped so that the slice takes at most 38% of the screen height. On the alarm screen its width is capped at half the screen height.
+The cooking and choosing screens share one frame, the Stage. Outside temperature is top left, with demo tag, probe battery and settings top right. The slice sits below, and words, controls and actions are pushed to the bottom, within reach of the thumb. Controls always fit: the slice takes the height they leave, up to the screen width or 38% of the screen height, and down to 60% of that size when a notice or large text needs the room. Words start 24px below the slice, clear of the heat field. On the alarm screen its width is capped at half the screen height.
 
 Spacing steps are 8px between sibling choices, 12px within a group or button row, 16px between blocks, 24px for the gutter and 36px between settings groups. A headline and its detail are 4px apart. Screens add 20px below their last control on top of the system inset. Everything but the alarm screen scrolls when content is taller than the phone.
 
@@ -295,7 +295,7 @@ There are no shadows. Depth is tonal: ground, far heat, near heat, then the slic
 
 ## Shapes
 
-Two shape languages meet. Meat is organic: a smooth closed outline through 10 to 12 points, specific to each meat, and reused at larger scales for the heat bands (1.36 and 1.72) and the search waves. Controls are soft rectangles whose radius grows with their role: 8px tag, 12px button inside a notice, 14px choices, 16px icon buttons and thumb, 18px actions, notices and device rows.
+Two shape languages meet. Meat is organic: a smooth closed outline through 10 to 12 points, specific to each meat, and reused at larger scales for the heat bands (1.36 and 1.72 wide, flatter below) and the search waves. Controls are soft rectangles whose radius grows with their role: 8px tag, 12px button inside a notice, 14px choices, 16px icon buttons and thumb, 18px actions, notices and device rows.
 
 The rings of the slice are the same outline at 0.945, 0.875, 0.805, 0.73, 0.65 and 0.56. The fat line lies behind it, slightly larger, and shifted for pork and lamb so that it is thicker on one side. A few 4px strokes at 60% opacity mark the grain.
 
@@ -320,15 +320,15 @@ Large, plain and hard to miss with messy hands.
 
 ### Meat Chips
 
-A horizontally scrolling row that runs to the screen edges. Chips are at least 48px high with a 14px radius and 20px side padding. Unselected chips are solid Burgundy Ground so they hold on any heat colour. The selected chip is Fat Cream with burgundy text.
+A horizontally scrolling row that runs to the screen edges. Chips are at least 48px high with a 14px radius and 16px side padding, less with large text, so that the next chip is always cut by the screen edge and shows there is more. The selected chip scrolls to the middle. Unselected chips are solid Burgundy Ground so they hold on any heat colour. The selected chip is Fat Cream with burgundy text.
 
 ### Doneness Stops and Segments
 
-Outlined choices with a 14px radius and a 2px Dusty Line border. Selected: fill and border turn Fat Cream, text turns burgundy. Doneness stops (at least 56px high) stack the name in Small over the temperature in Label, and wrap when they do not fit. Segments (at least 52px high) share the row equally in Settings.
+Outlined choices with a 14px radius and a 2px Dusty Line border. Selected: fill and border turn Fat Cream, text turns burgundy. Doneness stops (at least 56px high) stack the name in Small over the temperature in Label, and four of them stand two by two with large text. Segments (at least 52px high) share the row equally in Settings.
 
 ### Target Slider
 
-A 28px rounded track painted with the meat's own ramp across its target range, inside a 56px touch area. The thumb is a white 44px by 50px block (16px radius) with a 6px Burgundy Ground border that cuts it out of the track. Plus and minus sit at the ends for single degrees. Dragging recolours the slice live.
+A 28px rounded track painted with the meat's own ramp across its target range, inside a 56px touch area. The thumb is a white 44px by 50px block (16px radius) with a 6px Burgundy Ground border that cuts it out of the track. Plus and minus sit at the ends for single degrees. Dragging recolours the slice live; then it returns to the reading.
 
 ### Notices
 
@@ -338,21 +338,25 @@ A blush strip with a warning triangle, the problem as a short label in burgundy 
 
 Outlined rows, at least 64px high with an 18px radius. Thermometer name in Label. When there are several, signal strength in words in Small: "Very close", "Nearby", "Far away".
 
+### Battery
+
+An outlined battery whose inside fills with the charge, next to the percentage in Label.
+
 ### Demo Tag
 
 A small cream tag (8px radius) beside the battery whenever the data is not real.
 
 ### The Slice (signature)
 
-Fat line, crust, six rings, grain and one number. The core ring is the measured temperature, or the target while choosing. The outer rings illustrate that the edge is always further along; they are not measurements. A stale slice drops to 35% opacity.
+Fat line, crust, six rings, grain and one number. The core ring and the number are the measured temperature. Only while the target is being changed, and 1.2 seconds after, do they show the target instead. The outer rings illustrate that the edge is always further along; they are not measurements. A stale slice drops to 35% opacity.
 
 ### The Heat Field (signature)
 
-Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Without a current outside reading the field falls back to plum and the number becomes a dash.
+Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Both end just under the slice, so no headline straddles an edge. Without a current outside reading the field falls back to plum and the number becomes a dash.
 
 ### The Curve (signature)
 
-The cook so far as a solid 4px Rose line with a White live point (8px radius). The target is a 2px Dusty Line with its label above it. The way ahead is dotted Rose to a small cream point (6px radius) on a 12px Dusty Line bar whose length is the range of likely take-out times. Once the meat is out, a hollow cream point marks where. Labels sit under the points they describe: start time, take-out time, or when and at what temperature it came out. Between 132px and 190px high.
+The cook so far as a solid 4px Rose line with a White live point (8px radius). The target is a 2px Dusty Line with its label above it. The way ahead is dotted Rose to a small cream point (6px radius) on a 12px Dusty Line bar whose length is the range of likely take-out times. Once the meat is out, a hollow cream point marks where. Labels sit under the points they describe: start time, take-out time, or when and at what temperature it came out. 19% of the screen height, between 132px and 190px.
 
 ### Alarm Screen (signature)
 
@@ -382,5 +386,5 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 - **Don't** draw the dotted forecast without its range bar, or keep it when readings are stale.
 - **Don't** add shadows, or gradients that do not show a temperature scale.
 - **Don't** put a ring gauge or dial around the temperature.
-- **Don't** set text in Dusty Line (#A35868). It has 3.0:1 contrast on the ground; use Soft Pink (#EDC3BE).
+- **Don't** set text in Dusty Line (#A85D6D). It has 3.2:1 contrast on the ground; use Soft Pink (#EDC3BE).
 - **Don't** add a second typeface.

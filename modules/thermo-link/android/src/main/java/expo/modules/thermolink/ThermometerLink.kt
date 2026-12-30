@@ -131,6 +131,7 @@ class ThermometerLink(private val context: Context, private val handler: Handler
             lastFrameAt = SystemClock.elapsedRealtime()
             everConnected = true
             set(LinkStatus.CONNECTED)
+            Log.d(TAG, "frame " + bytes.joinToString(" ") { "%02X".format(it) })
             listener.onFrame(variant, bytes)
           }
         }

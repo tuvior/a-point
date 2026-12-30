@@ -18,7 +18,10 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** This cook so far, the target, and where the meat should come out: a dotted line to the likely moment on a bar as wide as the doubt. */
 export function Curve({ cook, fahrenheit, demo, stale }: Props) {
   const [{ w, h }, setSize] = useState({ w: 0, h: 0 });
-  const scale = Math.min(useWindowDimensions().fontScale, 1.6);
+  const screen = useWindowDimensions();
+  const scale = Math.min(screen.fontScale, 1.5);
+  const labels = 2 * type.small.lineHeight * (scale - 1);
+  const height = clamp(screen.height * 0.19, 132, 190) + labels;
   const points = read(cook.curve);
   const last = points[points.length - 1];
   const now = last ? last[0] : 0;
@@ -59,7 +62,7 @@ export function Curve({ cook, fahrenheit, demo, stale }: Props) {
   const pinned = markLabel ? mark!.x - labelWidth / 2 > markLabel.left : false;
 
   return (
-    <View style={styles.wrap} accessible accessibilityRole="image" accessibilityLabel={`Temperature curve. ${summary}`}>
+    <View style={{ height, gap: 6 }} accessible accessibilityRole="image" accessibilityLabel={`Temperature curve. ${summary}`}>
       <View style={styles.plot} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {w > 0 && last ? (
           <>
@@ -113,7 +116,6 @@ function ahead(points: Point[], end: Point, X: Scale, Y: Scale) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, minHeight: 132, maxHeight: 190, gap: 6 },
   plot: { flex: 1, overflow: 'hidden' },
   float: { position: 'absolute' },
   soft: { color: color.soft },
