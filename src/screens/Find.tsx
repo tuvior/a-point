@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Thermo, { ThermoState } from '../../modules/thermo-link/src/ThermoLinkModule';
 import { meats } from '../meats';
-import { Searching, Slice } from '../Slice';
+import { useSlice } from '../slice/Plate';
+import { Rise } from '../Rise';
 import { color, gutter, type } from '../theme';
 import { Button, Notice, Text } from '../ui';
 import { askPermission } from '../useThermo';
@@ -22,10 +23,13 @@ export function Find({ state }: { state: ThermoState }) {
     return () => clearTimeout(t);
   }, [only]);
 
+  const [y, setY] = useState(0);
+  useSlice(y ? { meat: meats[0], core: 54, text: '', y, width: 300, searching: searching && !state.found.length ? 1.6 : undefined } : null);
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
-      <View style={styles.slice}><Searching meat={meats[0]} width={300} active={searching && !state.found.length}><Slice meat={meats[0]} core={54} text="" width={300} accessibilityLabel="A slice of beef" /></Searching></View>
-      <View style={styles.body}>
+      <View style={styles.slice} onLayout={(e) => setY(e.nativeEvent.layout.y + e.nativeEvent.layout.height / 2)} />
+      <Rise style={styles.body}>
         {state.link === 'needsPermission' ? (
           <>
             <Text style={type.headline}>Connect your thermometer</Text>
@@ -50,15 +54,15 @@ export function Find({ state }: { state: ThermoState }) {
             )}
           </>
         )}
-      </View>
+      </Rise>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.ground },
+  screen: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: gutter, justifyContent: 'space-between', gap: 24 },
-  slice: { flex: 1, minHeight: 330, alignItems: 'center', justifyContent: 'center', marginHorizontal: -gutter },
+  slice: { flex: 1, minHeight: 330 },
   body: { gap: 16 },
   soft: { color: color.soft },
   under: { marginTop: -12 },

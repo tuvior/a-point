@@ -7,6 +7,7 @@ import { Cooking } from './src/screens/Cooking';
 import { Find } from './src/screens/Find';
 import { Ready } from './src/screens/Ready';
 import { Settings } from './src/screens/Settings';
+import { PlateProvider } from './src/slice/Plate';
 import { color } from './src/theme';
 import { useAlarmProblems, useThermo } from './src/useThermo';
 
@@ -50,7 +51,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <View style={[styles.fill, { backgroundColor: color.ground }]}><Root /></View>
+      <View style={[styles.fill, { backgroundColor: color.ground }]}><PlateProvider><Root /></PlateProvider></View>
     </SafeAreaProvider>
   );
 }

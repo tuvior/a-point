@@ -3,7 +3,8 @@ import { PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, V
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { deg } from './format';
 import { doneness, Meat, meats } from './meats';
-import { color, gutter, rampColor, type } from './theme';
+import { rampColor } from './ramp';
+import { color, gutter, type } from './theme';
 import { IconButton, Text } from './ui';
 
 type Props = { meat: Meat; target: number; fahrenheit: boolean; onMeat: (m: Meat) => void; onTarget: (celsius: number) => void };

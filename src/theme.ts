@@ -1,4 +1,5 @@
-import { TextStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
+import type { Ramp } from './ramp';
 
 export const color = {
   ground: '#4B1020',
@@ -25,38 +26,6 @@ export const type = {
 } satisfies Record<string, TextStyle>;
 
 export const gutter = 24;
-
-const parse = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-
-export type Ramp = readonly (readonly [number, string])[];
-
-/** Colour at a temperature on a ramp of [degrees, colour] stops. */
-export function rampColor(ramp: Ramp, t: number): string {
-  if (t <= ramp[0][0]) return ramp[0][1];
-  for (let i = 1; i < ramp.length; i++) {
-    const [b, cb] = ramp[i];
-    if (t > b) continue;
-    const [a, ca] = ramp[i - 1];
-    const f = (t - a) / (b - a);
-    const [x, y] = [parse(ca), parse(cb)];
-    return '#' + x.map((v, k) => Math.round(v + (y[k] - v) * f).toString(16).padStart(2, '0')).join('');
-  }
-  return ramp[ramp.length - 1][1];
-}
-
-function luminance(hex: string) {
-  const [r, g, b] = parse(hex).map((v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-/** White or burgundy, whichever reads better on this colour. */
-export function inkOn(hex: string) {
-  const l = luminance(hex);
-  return 1.05 / (l + 0.05) >= (l + 0.05) / (luminance(color.ground) + 0.05) ? color.white : color.ground;
-}
 
 /** The air around the meat: plum at room temperature, ember in a hot oven. */
 export const heatRamp: Ramp = [

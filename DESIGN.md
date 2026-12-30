@@ -183,7 +183,7 @@ components:
 
 The meat is the interface. One whole slice, drawn like the doneness plates in a cookbook, shows how done the inside is, and the air around it shows how hot the oven or grill is. The inside temperature sits in the core of the slice as the largest thing on the screen, so it reads from across the kitchen.
 
-Everything is flat colour with a hard edge. Stepped rings run from burgundy through rose to brown, a cream fat line closes the slice, and two bands of heat follow its outline on a deep burgundy ground. Each meat has its own silhouette, crust and colour ramp. The rest of the interface is quiet: one typeface, cream actions, thin outlines. The design refuses the dark ring gauge that thermometer apps usually ship.
+Everything is flat colour with a hard edge. Stepped rings run from burgundy through rose to brown, seams of fat grow in from a cream fat line, the side of the slab shows below, and two bands of heat follow the outline on a deep burgundy ground. There is one slice for the whole app: it stays while screens come and go, and flows from one state to the next. Each meat has its own silhouette, crust and colour ramp. The rest of the interface is quiet: one typeface, cream actions, thin outlines. The design refuses the dark ring gauge that thermometer apps usually ship.
 
 The voice is short labels: a state, a number, an action. "Resting", "Climbing to 54°", "Change target". The drawing carries the nuance: a range is a bar, an old reading is faded or hollow.
 
@@ -192,7 +192,7 @@ Concept seed: 0d5f0782190df4e2, whole slice.
 **Key Characteristics:**
 
 - A full-width slice carries the inside temperature, and its colour comes from the reading.
-- The heat field around the slice carries the outside temperature.
+- The heat field around the slice carries the outside temperature, in colour and in size.
 - Flat stepped colour with no shadows.
 - Gabarito throughout, in three weights.
 - A full blush screen means one thing: take it out now.
@@ -228,6 +228,7 @@ Colour at a temperature is interpolated between stops. The number in each token 
 - **Pork**: 5 #D9697A, 50 #E28590, 60 #EDB0AC, 66 #F1CDBF, 75 #EBD3BD, 85 #DDBFA2.
 - **Pale** (poultry): 5 #E58E8C, 50 #EFA79C, 65 #F4CBB6, 74 #F8E3CC, 90 #EFD2AC.
 - **Salmon** (fish): 5 #EE5A36, 42 #F26F49, 50 #F68C68, 57 #F7A98C, 65 #F3C0A9, 82 #E3B497.
+- **Sides of the slab**: beef #CF9A7C, burger #35170F, pork #CE9A6C, lamb #C99476, poultry #A06A28, fish #98A2AC.
 - **Crusts**: beef #5E2E22, burger #4A241B, pork #B07646, lamb #6A3524, poultry #C98A3F, fish #C9CDD2.
 
 ### Heat Ramp
@@ -280,7 +281,7 @@ Main buttons are at least 60px high. Other controls are 44px or more.
 
 ## Elevation & Depth
 
-There are no shadows. Depth is tonal: ground, far heat, near heat, then the slice with its fat line, crust and six rings. Selection is a solid cream fill, not a lift.
+There are no shadows. Depth is tonal: ground, far heat, near heat, then the slice. The slice is a slab seen from slightly above: 12 units of its side show below the cut face, in one flat colour. Selection is a solid cream fill, not a lift.
 
 ### Named Rules
 
@@ -290,7 +291,7 @@ There are no shadows. Depth is tonal: ground, far heat, near heat, then the slic
 
 Two shape languages meet. Meat is organic: a smooth closed outline through 10 to 12 points, specific to each meat, and reused at larger scales for the heat bands (1.36 and 1.72 wide, flatter below) and the search waves. Controls are soft rectangles whose radius grows with their role: 12px button inside a notice, 14px choices, 16px icon buttons and thumb, 18px actions, notices and device rows.
 
-The rings of the slice are the same outline at 0.945, 0.875, 0.805, 0.73, 0.65 and 0.56. The fat line lies behind it, slightly larger, and shifted for pork and lamb so that it is thicker on one side. A few 4px strokes at 60% opacity mark the grain.
+The rings of the slice follow the outline at 0.945, 0.875, 0.805, 0.73, 0.65 and 0.56. No edge is an exact copy of the next: each wanders in and out by 1 to 8%. The fat line lies behind it, slightly larger, and shifted for pork and lamb so that it is thicker on one side. Marks on the cut face are drawn per meat as tapered shapes: seams start wide at the fat line and end in a point (beef, lamb, pork), flecks are thin at both ends (all but burger), and burger has faint round crumbs. They stay clear of the number.
 
 Outlines are 2px. Icons are drawn on a 24px grid with a 2.4px round stroke and no fill.
 
@@ -337,11 +338,13 @@ An outlined battery whose inside fills with the charge, next to the percentage i
 
 ### The Slice (signature)
 
-Fat line, crust, six rings, grain and one number. The core ring and the number are the measured temperature. Only while the target is being changed, and 1.2 seconds after, do they show the target instead. The outer rings illustrate that the edge is always further along; they are not measurements. A stale slice drops to 35% opacity.
+Side, fat line, crust, six rings, marks and one number. The core ring and the number are the measured temperature. Only while the target is being changed, and 1.2 seconds after, do they show the target instead. The outer rings illustrate that the edge is always further along; they are not measurements. A stale slice drops to 35% opacity.
+
+The slice, the heat field and the alarm's blush are one Skia canvas behind all screens (`src/slice/Plate.tsx`). Each meat is a data file in `src/meats/`; the numbers shared by all slices are in `src/slice/look.ts`, the timings in `src/slice/motion.ts`, and `src/slice/draw.ts` draws them. A screen leaves room for the slice and calls `useSlice` with where it goes and what it shows.
 
 ### The Heat Field (signature)
 
-Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Both end just under the slice, so no headline straddles an edge. Without a current outside reading the field falls back to plum. Before a cook the top left then names the state, "Connecting" over "Shake the handle"; during one the last outside temperature stays at half strength.
+Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Both end just under the slice, so no headline straddles an edge. The near band grows from 1.10 wide in a cool room to 1.36 at 200°C, and the far band with it. Without a current outside reading the field falls back to plum. Before a cook the top left then names the state, "Connecting" over "Shake the handle"; during one the last outside temperature stays at half strength.
 
 ### The Curve (signature)
 
@@ -349,11 +352,19 @@ The cook so far as a solid 4px Rose line with a White live point (8px radius). T
 
 ### Alarm Screen (signature)
 
-The palette turns inside out: blush screen, burgundy ink, dark status bar, "Take it out" in Display. The slice pulses to 1.05 scale (260ms up, 900ms down, 500ms pause). "Stop alarm" is the only control.
+Blush starts in the core, crosses the rings, breaks out past the fat line and fills the screen in 900ms. When the alarm stops it drains back into the core. The palette is inside out: blush screen, burgundy ink, dark status bar, "Take it out" in Display. The slice pulses to 1.05 scale (260ms up, 900ms down, 500ms pause). "Stop alarm" is the only control.
 
 ### Motion
 
-Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search waves leave the slice every 2200ms with a quadratic ease-out while the app looks for a thermometer. Neither runs when animations are off in the system settings.
+The slice is the one thing that moves, and only when something changes. With nothing changing no frame is drawn, because cooks last for hours.
+
+- **Reshape:** a new meat is a spring on the mix of outlines, colours and crusts (460ms, damping ratio 0.72). The core follows the crust (640ms, 0.66).
+- **Travel:** the slice springs to its place on the next screen (520ms, 0.86). Words and controls settle in from 14px below in 280ms and can be pressed at once.
+- **Cook:** a new reading flows through the rings in 700ms. While a finger drags the target, the slice follows in 90ms. Each digit that changed rolls up when it rose and down when it fell (260ms).
+- **Heat:** a new outside temperature takes 1200ms.
+- **Loops:** the alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search waves leave the slice every 2200ms with a quadratic ease-out while the app looks for a thermometer.
+
+When animations are off in the system settings every change is immediate and neither loop runs.
 
 ## Do's and Don'ts
 
@@ -365,7 +376,8 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 - **Do** fade a stale slice to 35%, make the last curve point hollow, fade the last outside temperature, and name the state: "Reconnecting", "Probe out of range" or "No reading".
 - **Do** write labels: state, number, action.
 - **Do** put the fix inside the notice that reports the problem.
-- **Do** give a new meat its own outline, crust, fat offset, grain and ramp.
+- **Do** give a new meat its own outline, crust, side, fat offset, marks and ramp.
+- **Do** draw the cut like a cookbook illustration: few, deliberate, tapered marks with crisp edges.
 
 ### Don't:
 
@@ -376,4 +388,5 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 - **Don't** add shadows, or gradients that do not show a temperature scale.
 - **Don't** put a ring gauge or dial around the temperature.
 - **Don't** set text in Dusty Line (#A85D6D). It has 3.2:1 contrast on the ground; use Soft Pink (#EDC3BE).
+- **Don't** draw muscle fibres, noise textures or blurred rings on the slice. The user found that unsettling.
 - **Don't** add a second typeface.
