@@ -41,7 +41,7 @@ export function Settings({ state, onClose }: { state: ThermoState; onClose: () =
         <Text style={type.label}>Thermometer</Text>
         <Text style={[type.body, styles.soft]}>
           {state.device ?? 'None'}, {linkText[state.link]}
-          {state.probeBattery != null ? `\nProbe battery ${state.probeBattery}%` : ''}
+          {state.probeBattery != null ? `\nProbe battery ${state.probeBattery}%${state.charging ? ', charging' : ''}` : ''}
           {state.baseBattery != null ? `\nBase battery ${state.baseBattery}%` : ''}
         </Text>
         {state.cook ? null : <Button title="Change thermometer" kind="outline" onPress={() => { Thermo.forget(); onClose(); }} />}

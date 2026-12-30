@@ -20,6 +20,7 @@ export type ThermoState = {
   quietFor: number | null;
   probe: 'none' | 'connected' | 'unreachable' | null;
   probeBattery: number | null;
+  charging: boolean;
   baseBattery: number | null;
   /** Minutes until the thermometer switches itself off, once that is close. */
   offSoon: number | null;

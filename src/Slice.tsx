@@ -62,7 +62,7 @@ export const Slice = memo(function Slice({ meat, core, text, width, faded, faded
 });
 
 /** Heat stepping outward from the slice while the app is looking. Stands still when animations are off. */
-export function Searching({ meat, width, active, children }: { meat: Meat; width: number; active: boolean; children: ReactNode }) {
+export function Searching({ meat, width, active, reach = 1.6, children }: { meat: Meat; width: number; active: boolean; reach?: number; children: ReactNode }) {
   const wave = useRef(new Animated.Value(0.45)).current;
   useEffect(() => {
     let loop: Animated.CompositeAnimation | undefined;
@@ -76,14 +76,14 @@ export function Searching({ meat, width, active, children }: { meat: Meat; width
     return () => { gone = true; loop?.stop(); wave.setValue(0.45); };
   }, [active, wave]);
   const d = useMemo(() => outline(meat.shape, 1), [meat]);
-  const ring = (reach: number, fill: string) => (
-    <Animated.View style={[StyleSheet.absoluteFill, { opacity: wave.interpolate({ inputRange: [0, 0.75, 1], outputRange: [1, 0.9, 0] }), transform: [{ scale: wave.interpolate({ inputRange: [0, 1], outputRange: [1, reach] }) }] }]}>
+  const ring = (to: number, fill: string) => (
+    <Animated.View style={[StyleSheet.absoluteFill, { opacity: wave.interpolate({ inputRange: [0, 0.75, 1], outputRange: [1, 0.9, 0] }), transform: [{ scale: wave.interpolate({ inputRange: [0, 1], outputRange: [1, to] }) }] }]}>
       <Svg width="100%" height="100%" viewBox="-195 -150 390 300"><Path d={d} fill={fill} /></Svg>
     </Animated.View>
   );
   return (
     <View style={{ width, height: width * SLICE_RATIO }}>
-      {active ? <>{ring(1.6, rampColor(heatRamp, 80))}{ring(1.32, rampColor(heatRamp, 180))}</> : null}
+      {active ? <>{ring(reach, rampColor(heatRamp, 80))}{ring(1 + (reach - 1) * 0.53, rampColor(heatRamp, 180))}</> : null}
       {children}
     </View>
   );

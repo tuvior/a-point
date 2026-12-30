@@ -1,5 +1,7 @@
 package expo.modules.thermolink
 
+import kotlin.math.abs
+
 /** The wire formats. See docs/protocol.md. No Android types here, so they can be unit tested. */
 
 /** A and B are FM thermometers, which connect. A BROADCAST probe only advertises its readings. */
@@ -78,6 +80,7 @@ data class ProbeUpdate(
   val core: Double? = null,
   val ambient: Double? = null,
   val batteryPercent: Int? = null,
+  val charging: Boolean? = null,
   /** Minutes until the thermometer switches itself off. */
   val offIn: Int? = null,
 )
@@ -89,6 +92,21 @@ data class Frame(
   val fahrenheit: Boolean? = null,
 )
 
+/** Holds the battery level still while the reading jitters by a few percent. */
+class SteadyLevel {
+  private var shown: Int? = null
+  private var other: Int? = null
+  private var times = 0
+
+  fun add(value: Int): Int {
+    val now = shown
+    times = if (value == other) times + 1 else 1
+    other = value
+    if (now == null || abs(value - now) > 3 || times >= 5) shown = value
+    return shown!!
+  }
+}
+
 object FrameParser {
   /** Returns null for anything that is not a complete, known frame. */
   fun parse(variant: Variant, b: ByteArray): Frame? =
@@ -99,7 +117,9 @@ object FrameParser {
     if (b.size != 6) return null
     fun degrees(at: Int) = plausible(((b.u8(at) shl 8) or b.u8(at + 1)).toShort() / 100.0, 600.0)
     return when (b.u8(0)) {
-      1 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, core = degrees(3), offIn = b.u8(5))))
+      1 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, core = degrees(3),
+        // The first reading after switching on can say 0.
+        batteryPercent = b.u8(2).takeIf { it in 1..100 }, charging = b.u8(1) == 1, offIn = b.u8(5))))
       2 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, ambient = degrees(1))))
       else -> null
     }

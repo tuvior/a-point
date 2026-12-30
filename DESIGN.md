@@ -333,7 +333,7 @@ Outlined rows, at least 64px high with an 18px radius. Thermometer name in Label
 
 ### Battery
 
-An outlined battery whose inside fills with the charge, next to the percentage in Label.
+An outlined battery whose inside fills with the charge, next to the percentage in Label. While charging, a bolt replaces the fill.
 
 ### The Slice (signature)
 
@@ -341,7 +341,7 @@ Fat line, crust, six rings, grain and one number. The core ring and the number a
 
 ### The Heat Field (signature)
 
-Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Both end just under the slice, so no headline straddles an edge. Without a current outside reading the field falls back to plum and the number becomes a dash.
+Two bands that follow the slice's outline. The far band also fills the top of the screen behind the outside temperature. Both end just under the slice, so no headline straddles an edge. Without a current outside reading the field falls back to plum. Before a cook the top left then names the state, "Connecting" over "Shake the handle"; during one the last outside temperature stays at half strength.
 
 ### The Curve (signature)
 
@@ -362,7 +362,7 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 - **Do** make the inside temperature the largest thing on the cooking and alarm screens.
 - **Do** pair every colour state with a word or a number. The slice carries its number, the heat field its outside temperature, the blush screen "Take it out".
 - **Do** draw an uncertain time as a range: a bar as wide as the doubt, with dots leading to the likely moment.
-- **Do** fade a stale slice to 35%, make the last curve point hollow, replace the outside number with a dash, and name the state: "Reconnecting", "Probe out of range" or "No reading".
+- **Do** fade a stale slice to 35%, make the last curve point hollow, fade the last outside temperature, and name the state: "Reconnecting", "Probe out of range" or "No reading".
 - **Do** write labels: state, number, action.
 - **Do** put the fix inside the notice that reports the problem.
 - **Do** give a new meat its own outline, crust, fat offset, grain and ramp.
@@ -371,6 +371,7 @@ Two loops exist. The alarm pulse uses cubic-bezier(0.16, 1, 0.3, 1). The search 
 
 - **Don't** use a full blush screen for "ready", success or decoration.
 - **Don't** add disclaimers, advice, food safety notes, or text that explains what the screen already shows.
+- **Don't** put a dash or placeholder where a number is missing. Leave the number off: the slice shows the target's doneness and pulses while the app is looking.
 - **Don't** draw the dotted forecast without its range bar, or keep it when readings are stale.
 - **Don't** add shadows, or gradients that do not show a temperature scale.
 - **Don't** put a ring gauge or dial around the temperature.

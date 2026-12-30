@@ -14,7 +14,7 @@ type Props = { state: ThermoState; problems: AlarmProblem[]; onSettings: () => v
 /** How long the slice keeps showing a new target before it returns to the reading. */
 const PREVIEW = 1200;
 
-/** Picks a meat and a target. The slice shows the reading, and the target while it is being changed. Also used mid-cook. */
+/** Picks a meat and a target. The slice shows the reading, and the target while it is being changed. Without a reading it shows how the target will look, with no number. Also used mid-cook. */
 export function Choose({ state, problems, onSettings, onClose }: Props) {
   const cook = state.cook;
   const [meat, setMeat] = useState<Meat>(() => meatById(cook?.meat ?? 'beef'));
@@ -34,7 +34,7 @@ export function Choose({ state, problems, onSettings, onClose }: Props) {
   const f = state.fahrenheit;
 
   return (
-    <Stage state={state} meat={meat} core={preview || !live ? target : state.core!} faded={!preview && !live} text={preview ? deg(target, f) : live ? deg(state.core!, f) : '–'} onSettings={onSettings}
+    <Stage state={state} meat={meat} core={preview || !live ? target : state.core!} text={preview ? deg(target, f) : live ? deg(state.core!, f) : ''} onSettings={onSettings}
       sliceLabel={live ? `Inside ${deg(state.core!, f)}` : 'No current reading'}
       above={cook ? null : <MeatChips meat={meat} onMeat={(m) => { setMeat(m); choose(m.start); }} />}>
       <TopNotice state={state} problems={problems} />
@@ -52,7 +52,7 @@ export function Choose({ state, problems, onSettings, onClose }: Props) {
           <Button title="Cancel" kind="outline" onPress={() => onClose?.()} />
         </View>
       ) : (
-        <Button title={live ? 'Start cooking' : state.link === 'connected' ? 'Waiting for the probe' : 'Connecting'} disabled={!live} onPress={() => Thermo.startCook(meat.id, label, target)} />
+        <Button title="Start cooking" disabled={!live} onPress={() => Thermo.startCook(meat.id, label, target)} />
       )}
     </Stage>
   );

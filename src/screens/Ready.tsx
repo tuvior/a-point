@@ -49,7 +49,7 @@ export function Ready({ state }: { state: ThermoState }) {
         <Text style={[type.title, styles.ink]}>{message}</Text>
       </View>
       <Animated.View style={[styles.slice, { transform: [{ scale: beat.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }]}>
-        <Slice meat={meatById(cook.meat)} core={core ?? cook.takeOutAt} text={core == null ? '–' : deg(core, f)} faded={!live} fadedInk={color.ground} width={size} accessibilityLabel={live ? `Inside ${deg(core, f)}` : 'No current reading'} />
+        <Slice meat={meatById(cook.meat)} core={core ?? cook.takeOutAt} text={core == null ? '' : deg(core, f)} faded={!live && core != null} fadedInk={color.ground} width={size} accessibilityLabel={live ? `Inside ${deg(core, f)}` : 'No current reading'} />
       </Animated.View>
       <View style={styles.foot}>
         <Text style={[type.body, styles.ink]}>{foot}</Text>

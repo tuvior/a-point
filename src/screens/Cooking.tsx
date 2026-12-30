@@ -17,6 +17,8 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
   const f = state.fahrenheit;
   const done = cook.phase === 'done';
 
+  // After a restart the curve still knows the last reading.
+  const core = state.core ?? cook.curve.at(-1) ?? null;
   const resting = cook.phase === 'resting';
   const at = (ms: number) => clock(new Date(Date.now() + ms));
 
@@ -42,8 +44,8 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
   };
 
   return (
-    <Stage state={state} meat={meatById(cook.meat)} core={state.core ?? 5} faded={state.stale} onSettings={onSettings}
-      text={state.core == null ? '–' : deg(state.core, f)}
+    <Stage state={state} meat={meatById(cook.meat)} core={core ?? cook.target} faded={state.stale && core != null} onSettings={onSettings}
+      text={core == null ? '' : deg(core, f)}
       sliceLabel={state.stale || state.core == null ? 'No current reading' : `Inside ${deg(state.core, f)}`}>
       <TopNotice state={state} problems={problems} />
       <View style={styles.words}>

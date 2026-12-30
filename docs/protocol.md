@@ -6,10 +6,11 @@ Worked out on 2026-12-30 from the signals of the real probe, ID 5215413. It is n
 
 - It never accepts a connection. It advertises about once a second, alternating two frames.
 - Service UUID `b7ff26b2-e7bd-11e6-bf01-fe55135034f3`, manufacturer id `0x000F`, 6 bytes of data. All values are big-endian.
-- `01 ?? ?? T T off`: inside temperature, signed hundredths of a degree Celsius, then the minutes until the thermometer switches itself off. Temperature confirmed by holding the tip in a hand.
+- `01 chg bat T T off`: 1 while charging, battery in percent, inside temperature, signed hundredths of a degree Celsius, then the minutes until the thermometer switches itself off. Temperature confirmed by holding the tip in a hand.
 - `02 A A id id id`: outside temperature in the same unit, then the printed probe ID. Confirmed by holding the handle.
-- The switch-off countdown starts at 60 and drops by one a minute, also while charging. Confirmed at 11:02 by shaking the handle: 22 jumped to 60. The manual (https://www.manualslib.com/manual/2768942/Outdoorchef-Gourmet-Check-Dual-Bt.html) says it is shaken to start and turns off after an hour, and that it keeps running while the grill is above 60 °C. What the countdown does above 60 °C has not been seen.
-- Unknown: bytes 1 and 2 of the first frame, possibly a flag and then the battery. Byte 1 was 1 at 10:07 and from 10:36, and 0 at 10:20. Byte 2 was 22 to 28 at 10:07, 6 to 10 at 10:20 and 34 to 37 at 10:36, then climbed steadily in the charger, from 37 at 10:38 to 55 at 10:55 with the temperature constant. It jitters in steps of 3.
+- The switch-off countdown starts at 60 and drops by one a minute, also while charging. Confirmed at 11:02 by shaking the handle: 22 jumped to 60. The manual (https://www.manualslib.com/manual/2768942/Outdoorchef-Gourmet-Check-Dual-Bt.html) says it is shaken to start and turns off after an hour, and that it keeps running while the grill is above 60 °C. What the countdown does above 60 °C has not been seen. After 0 it stays on for about a minute.
+- Charging: went from 1 to 0 when the cable was pulled at 11:23, and back to 1 when it was plugged in at 12:28.
+- Battery: climbed from 37 at 10:38 to 100 at 11:23 in the charger, and on the next charge stayed at exactly 100 from 12:33 to 12:40. It jitters in steps of 3 and reads about 15 too high while charging: pulling the cable took it from 100 to 85 at once and to 76 in ten minutes. From 11:34 to 12:02 it fell from 76 to about 72. The first frame after switching on said 0.
 - Neither Outdoorchef app reads this signal. Easy Check 1.3.57 is for a different, cordless product with a dock (FM series, below). Gourmet Check Pro 2.0.4 only looks for a device named `ODC001`, a base with wired probes (service `1919`, characteristic `2c2c`).
 - The Bluetooth address ends in the probe ID.
 - Only room and hand temperature have been measured, so the scale is not confirmed at cooking temperatures.

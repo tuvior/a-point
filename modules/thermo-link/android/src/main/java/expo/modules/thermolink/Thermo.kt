@@ -40,6 +40,8 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   private var outsideAt = 0L
   private var probeState: ProbeState? = null
   private var probeBattery: Int? = null
+  private var level = SteadyLevel()
+  private var charging = false
   private var baseBattery: Int? = null
   private var offIn: Int? = null
 
@@ -122,7 +124,8 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
       if (channel == null && p.state == ProbeState.CONNECTED) channel = p.channel
       if (p.channel != channel) continue
       p.state?.let { probeState = it }
-      p.batteryPercent?.let { probeBattery = it }
+      p.batteryPercent?.let { probeBattery = level.add(it) }
+      p.charging?.let { charging = it }
       p.offIn?.let { offIn = it }
       if (p.ambient != null) { outside = p.ambient; outsideAt = now() }
       // Broadcasting probes send the two temperatures in turn.
@@ -156,6 +159,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   private fun clearReadings() {
     channel = null; core = null; outside = null; readAt = 0; outsideAt = 0; probeState = null; probeBattery = null; baseBattery = null; offIn = null
+    level = SteadyLevel(); charging = false
     filter = GlitchFilter()
   }
 
@@ -269,7 +273,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
       else notices.problem("No reading for 2 minutes", "The alarm can't ring. Move your phone closer.")
     }
     val battery = probeBattery
-    if (battery != null && battery <= 15 && !warnedBattery) {
+    if (battery != null && battery <= 15 && !charging && !warnedBattery) {
       warnedBattery = true
       notices.problem("Probe battery is low", "$battery% left")
     }
@@ -337,6 +341,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     "quietFor" to if (readAt == 0L) null else (now() - readAt).toDouble(),
     "probe" to probeState?.name?.lowercase(),
     "probeBattery" to probeBattery,
+    "charging" to charging,
     "baseBattery" to baseBattery,
     "offSoon" to offIn?.takeIf { it <= OFF_SOON && !stale() },
     "off" to turnedOff(),

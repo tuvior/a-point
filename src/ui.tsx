@@ -23,12 +23,14 @@ export function Icon({ name, size = 24, tint = color.cream }: { name: keyof type
   );
 }
 
-/** A battery filled to its charge. */
-export function Battery({ percent }: { percent: number }) {
+/** A battery filled to its charge, or with a bolt while it charges. */
+export function Battery({ percent, charging }: { percent: number; charging: boolean }) {
   return (
     <Svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke={color.cream} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <Path d="M2 6.5h17v11H2ZM22 11v2" />
-      <Rect x={4.4} y={8.9} width={Math.max(1, (12.2 * percent) / 100)} height={6.2} fill={color.cream} stroke="none" />
+      {charging
+        ? <Path d="M11.8 8 7 12.7h2.9L9.2 16 14 11.3h-2.9Z" fill={color.cream} stroke="none" />
+        : <Rect x={4.4} y={8.9} width={Math.max(1, (12.2 * percent) / 100)} height={6.2} fill={color.cream} stroke="none" />}
     </Svg>
   );
 }

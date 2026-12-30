@@ -737,7 +737,7 @@
       "Do make the inside temperature the largest thing on the cooking and alarm screens.",
       "Do pair every colour state with a word or a number. The slice carries its number, the heat field its outside temperature, the blush screen \"Take it out\".",
       "Do draw an uncertain time as a range: a bar as wide as the doubt, with dots leading to the likely moment.",
-      "Do fade a stale slice to 35%, make the last curve point hollow, replace the outside number with a dash, and name the state: \"Reconnecting\", \"Probe out of range\" or \"No reading\".",
+      "Do fade a stale slice to 35%, make the last curve point hollow, fade the last outside temperature, and name the state: \"Reconnecting\", \"Probe out of range\" or \"No reading\".",
       "Do write labels: state, number, action.",
       "Do put the fix inside the notice that reports the problem.",
       "Do give a new meat its own outline, crust, fat offset, grain and ramp."

@@ -29,8 +29,13 @@ class ProtocolTest {
     val inside = FrameParser.parse(probe, hex("01 01 16 09 DE 34"))!!.probes.single()
     assertEquals(25.26, inside.core!!, 1e-9)
     assertNull(inside.ambient)
-    assertNull(inside.batteryPercent)
+    assertEquals(22, inside.batteryPercent)
+    assertEquals(true, inside.charging)
     assertEquals(52, inside.offIn)
+    val unplugged = FrameParser.parse(probe, hex("01 00 52 08 FE 24"))!!.probes.single()
+    assertEquals(82, unplugged.batteryPercent)
+    assertEquals(false, unplugged.charging)
+    assertNull(FrameParser.parse(probe, hex("01 00 00 08 DD 3C"))!!.probes.single().batteryPercent)
     val outside = FrameParser.parse(probe, hex("02 09 A9 4F 94 B5"))!!.probes.single()
     assertEquals(24.73, outside.ambient!!, 1e-9)
     assertNull(outside.core)
@@ -38,6 +43,15 @@ class ProtocolTest {
     assertNull(FrameParser.parse(probe, hex("03 09 A9 4F 94 B5")))
     assertNull(probe.setTarget(1, 54.0, false))
     assertNull(probe.setUnit(false))
+  }
+
+  @Test fun batteryLevelHoldsStill() {
+    val level = SteadyLevel()
+    assertEquals(76, level.add(76))
+    listOf(73, 76, 73, 73, 76, 73, 73, 73, 73).forEach { assertEquals(76, level.add(it)) }
+    assertEquals(73, level.add(73))
+    assertEquals(100, level.add(100))
+    assertEquals(85, level.add(85))
   }
 
   @Test fun oldProbeReading() {
