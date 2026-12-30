@@ -21,6 +21,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
   const at = (ms: number) => clock(new Date(Date.now() + ms));
 
   const [headline, detail] = done ? ['Ready to eat', `Cooked for ${exactly(cook.elapsed)}`]
+    : state.off ? ['Thermometer is off', 'Shake the handle to turn it on']
     : state.stale ? [
       state.link !== 'connected' ? 'Reconnecting' : state.probe === 'unreachable' ? 'Probe out of range' : 'No reading',
       state.core != null && state.quietFor != null ? `Last reading ${ago(state.quietFor)} ago` : null]

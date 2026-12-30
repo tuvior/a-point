@@ -105,7 +105,11 @@ class Notices(private val context: Context) {
   fun fellShort(c: Cook, f: Boolean) = problem("Put it back in",
     "It stopped at ${degrees(c.fellShortAt ?: c.target, f)}")
 
-  fun problem(title: String, text: String) = manager.notify(PROBLEM_ID, NotificationCompat.Builder(context, PROBLEM)
+  fun turningOff(minutes: Int) = problem("Shake the handle", if (minutes > 0) "The thermometer turns off in $minutes min" else "The thermometer is turning off", OFF_ID)
+
+  fun clearTurningOff() = manager.cancel(OFF_ID)
+
+  fun problem(title: String, text: String, id: Int = PROBLEM_ID) = manager.notify(id, NotificationCompat.Builder(context, PROBLEM)
     .setSmallIcon(R.drawable.ic_thermo_slice).setColor(COLOR)
     .setContentTitle(title).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
     .setPriority(NotificationCompat.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(openApp()).build())
@@ -120,6 +124,7 @@ class Notices(private val context: Context) {
     const val COOK_ID = 1
     private const val ALARM_ID = 2
     private const val PROBLEM_ID = 3
+    private const val OFF_ID = 4
     private const val COOK = "cook"
     private const val ALARM = "alarm"
     private const val PROBLEM = "problem"

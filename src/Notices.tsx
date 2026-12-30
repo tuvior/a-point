@@ -12,6 +12,7 @@ const alarmText: Record<AlarmProblem, [string, string]> = {
 export function TopNotice({ state, problems }: { state: ThermoState; problems: AlarmProblem[] }) {
   if (state.link === 'bluetooth_off') return <Notice action="Turn on" onPress={() => Thermo.fix('bluetooth')}>Bluetooth is off</Notice>;
   if (state.link === 'needsPermission') return <Notice action="Allow" onPress={() => Thermo.fix('permission')}>Bluetooth is not allowed</Notice>;
+  if (state.offSoon != null && state.cook && state.cook.phase !== 'done') return <Notice>{state.offSoon > 0 ? `Turns off in ${state.offSoon} min. Shake the handle.` : 'Turning off. Shake the handle.'}</Notice>;
   if (problems.length) {
     const [text, action] = alarmText[problems[0]];
     return <Notice action={action} onPress={() => Thermo.fix(problems[0])}>{text}</Notice>;

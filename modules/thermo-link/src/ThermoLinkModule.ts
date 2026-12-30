@@ -21,6 +21,10 @@ export type ThermoState = {
   probe: 'none' | 'connected' | 'unreachable' | null;
   probeBattery: number | null;
   baseBattery: number | null;
+  /** Minutes until the thermometer switches itself off, once that is close. */
+  offSoon: number | null;
+  /** It has switched itself off. */
+  off: boolean;
   cook: null | {
     meat: string;
     label: string;

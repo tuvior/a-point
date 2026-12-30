@@ -41,12 +41,14 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   private var probeState: ProbeState? = null
   private var probeBattery: Int? = null
   private var baseBattery: Int? = null
+  private var offIn: Int? = null
 
   private var visible = false
   private var savedAt = 0L
   private var warnedSilent = false
   private var warnedHot = false
   private var warnedBattery = false
+  private var warnedOff = false
   private var wake: PowerManager.WakeLock? = null
 
   init {
@@ -121,6 +123,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
       if (p.channel != channel) continue
       p.state?.let { probeState = it }
       p.batteryPercent?.let { probeBattery = it }
+      p.offIn?.let { offIn = it }
       if (p.ambient != null) { outside = p.ambient; outsideAt = now() }
       // Broadcasting probes send the two temperatures in turn.
       if (p.core != null) reading(p.core, outside.takeIf { now() - outsideAt <= STALE_AFTER })
@@ -152,7 +155,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
   }
 
   private fun clearReadings() {
-    channel = null; core = null; outside = null; readAt = 0; outsideAt = 0; probeState = null; probeBattery = null; baseBattery = null
+    channel = null; core = null; outside = null; readAt = 0; outsideAt = 0; probeState = null; probeBattery = null; baseBattery = null; offIn = null
     filter = GlitchFilter()
   }
 
@@ -160,7 +163,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   fun startCook(meat: String, label: String, target: Double) {
     cook = Cook(meat, label, target, now()).also { it.early = early }
-    warnedSilent = false; warnedBattery = false
+    warnedSilent = false; warnedBattery = false; warnedOff = false
     save()
     variant()?.let { link.write(it.setTarget(channel ?: 1, target, fahrenheit)) }
     beginService()
@@ -205,7 +208,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     val c = cook ?: return
     Log.i("ThermoLink", "cook ended in ${c.phase} at $core")
     silence()
-    alarm.stop(); notices.clearAlarm(); notices.clearProblem()
+    alarm.stop(); notices.clearAlarm(); notices.clearProblem(); notices.clearTurningOff()
     link.write(variant()?.clearTarget(channel ?: 1))
     cook = null
     save()
@@ -251,12 +254,19 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
 
   private fun stale() = readAt == 0L || now() - readAt > STALE_AFTER
 
+  /** Nothing heard since its last countdown ran out. */
+  private fun turnedOff() = stale() && readAt != 0L && offIn?.let { now() - readAt >= it * 60_000L } == true
+
   private fun watch(c: Cook) {
     if (c.phase == Phase.DONE) return
+    val left = offIn
+    if (left != null && left > OFF_SOON && warnedOff) { warnedOff = false; notices.clearTurningOff() }
+    if (left != null && left <= OFF_SOON && !stale() && !warnedOff) { warnedOff = true; notices.turningOff(left) }
     val quietFor = now() - maxOf(readAt, c.startedAt)
     if (quietFor > WARN_AFTER && !warnedSilent) {
       warnedSilent = true
-      notices.problem("No reading for 2 minutes", "The alarm can't ring. Move your phone closer.")
+      if (turnedOff()) notices.problem("The thermometer is off", "The alarm can't ring. Shake the handle.")
+      else notices.problem("No reading for 2 minutes", "The alarm can't ring. Move your phone closer.")
     }
     val battery = probeBattery
     if (battery != null && battery <= 15 && !warnedBattery) {
@@ -328,6 +338,8 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     "probe" to probeState?.name?.lowercase(),
     "probeBattery" to probeBattery,
     "baseBattery" to baseBattery,
+    "offSoon" to offIn?.takeIf { it <= OFF_SOON && !stale() },
+    "off" to turnedOff(),
     "cook" to cook?.let { c ->
       mapOf(
         "meat" to c.meat,
@@ -358,6 +370,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     private const val NO_OUTSIDE = -999.0
     private const val STALE_AFTER = 20_000L
     private const val WARN_AFTER = 120_000L
+    private const val OFF_SOON = 10
     @Volatile private var instance: Thermo? = null
     fun get(context: Context): Thermo = instance ?: synchronized(this) { instance ?: Thermo(context.applicationContext).also { instance = it } }
   }

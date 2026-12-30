@@ -78,6 +78,8 @@ data class ProbeUpdate(
   val core: Double? = null,
   val ambient: Double? = null,
   val batteryPercent: Int? = null,
+  /** Minutes until the thermometer switches itself off. */
+  val offIn: Int? = null,
 )
 
 data class Frame(
@@ -97,7 +99,7 @@ object FrameParser {
     if (b.size != 6) return null
     fun degrees(at: Int) = plausible(((b.u8(at) shl 8) or b.u8(at + 1)).toShort() / 100.0, 600.0)
     return when (b.u8(0)) {
-      1 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, core = degrees(3), batteryPercent = b.u8(5).takeIf { it <= 100 })))
+      1 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, core = degrees(3), offIn = b.u8(5))))
       2 -> Frame(listOf(ProbeUpdate(1, ProbeState.CONNECTED, ambient = degrees(1))))
       else -> null
     }

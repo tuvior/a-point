@@ -46,7 +46,7 @@ export function Find({ state }: { state: ThermoState }) {
                 {only ? null : <Text style={[type.small, styles.soft]}>{d.rssi > -65 ? 'Very close' : d.rssi > -85 ? 'Nearby' : 'Far away'}</Text>}
               </Pressable>
             )) : (
-              <Text style={[type.body, styles.soft, styles.under]}>Move the probe to turn it on</Text>
+              <Text style={[type.body, styles.soft, styles.under]}>Shake the handle to turn it on</Text>
             )}
           </>
         )}

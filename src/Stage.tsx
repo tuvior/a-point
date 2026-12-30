@@ -44,7 +44,7 @@ export function Stage({ state, meat, core, text, faded, sliceLabel, onSettings, 
           <Text style={type.outside}>{outside == null ? '–' : deg(outside, state.fahrenheit)}</Text>
         </View>
         <View style={styles.tools}>
-          {state.probeBattery != null ? (
+          {state.probeBattery != null && !state.stale ? (
             <View style={styles.battery} accessible accessibilityLabel={`Probe battery ${state.probeBattery} percent`}>
               <Battery percent={state.probeBattery} />
               <Text style={type.label}>{state.probeBattery}%</Text>
