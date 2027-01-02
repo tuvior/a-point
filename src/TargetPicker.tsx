@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { deg } from './format';
 import { doneness, Meat, meats } from './meats';
 import { rampColor } from './ramp';
-import { color, gutter, type } from './theme';
+import { color, gutter, ripple, type } from './theme';
 import { IconButton, Text } from './ui';
 
 type Props = { meat: Meat; target: number; fahrenheit: boolean; onMeat: (m: Meat) => void; onTarget: (celsius: number) => void };
@@ -23,7 +23,7 @@ export function MeatChips({ meat, onMeat }: Pick<Props, 'meat' | 'onMeat'>) {
         const on = m.id === meat.id;
         return (
           <Pressable key={m.id} onLayout={(e) => { spots.current[m.id] = e.nativeEvent.layout; }} onPress={() => onMeat(m)} accessibilityRole="radio" accessibilityState={{ checked: on }}
-            android_ripple={{ color: '#FBEDE833' }} style={[styles.chip, { paddingHorizontal: 16 / fontScale }, on && styles.chipOn]}>
+            android_ripple={{ color: ripple.onDark }} style={[styles.chip, { paddingHorizontal: 16 / fontScale }, on && styles.chipOn]}>
             <Text style={[type.label, on && { color: color.ground }]}>{m.name}</Text>
           </Pressable>
         );
@@ -81,7 +81,7 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
           const on = doneness(meat, target) === s.name;
           return (
             <Pressable key={s.name} onPress={() => set(s.at)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${s.name}, ${deg(s.at, fahrenheit)}`}
-              android_ripple={{ color: '#FBEDE833' }} style={[styles.stop, pairs && styles.half, on && styles.stopOn]}>
+              android_ripple={{ color: ripple.onDark }} style={[styles.stop, pairs && styles.half, on && styles.stopOn]}>
               <Text style={[type.small, styles.stopText, { color: on ? color.ground : color.soft }]}>{s.name}</Text>
               <Text style={[type.label, styles.stopText, on && { color: color.ground }]}>{deg(s.at, fahrenheit)}</Text>
             </Pressable>

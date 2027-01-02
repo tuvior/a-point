@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Thermo, { ThermoState } from '../../modules/thermo-link/src/ThermoLinkModule';
-import { color, gutter, type } from '../theme';
+import { color, gutter, ripple, type } from '../theme';
 import { Button, IconButton, Text } from '../ui';
 
 const linkText: Record<ThermoState['link'], string> = {
@@ -16,7 +16,7 @@ function Choice({ title, options, value, onChange, note }: { title: string; opti
       <View style={styles.segments} accessibilityRole="radiogroup">
         {options.map((option, i) => (
           <Pressable key={option} onPress={() => onChange(i)} accessibilityRole="radio" accessibilityState={{ checked: i === value }}
-            style={[styles.segment, i === value && styles.on]} android_ripple={{ color: '#FBEDE833' }}>
+            style={[styles.segment, i === value && styles.on]} android_ripple={{ color: ripple.onDark }}>
             <Text style={[type.label, i === value && { color: color.ground }]}>{option}</Text>
           </Pressable>
         ))}

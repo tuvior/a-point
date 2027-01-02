@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text as RNText, TextProps, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
-import { color, type } from './theme';
+import { color, ripple, type } from './theme';
 
 export function Text(props: TextProps) {
   return <RNText maxFontSizeMultiplier={1.5} {...props} style={[styles.text, props.style]} />;
@@ -44,7 +44,7 @@ export function Button({ title, onPress, kind = 'solid', disabled, grow }: Butto
     <View style={[styles.clip, grow && styles.grow]}>
       <Pressable
         onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }}
-        android_ripple={{ color: kind === 'solid' ? '#4B102033' : '#FBEDE833' }}
+        android_ripple={{ color: kind === 'solid' ? ripple.onCream : ripple.onDark }}
         style={[styles.button, { backgroundColor: disabled ? color.raised : bg }, kind === 'outline' && styles.outline]}>
         <Text style={[type.label, { color: disabled ? color.soft : fg, textAlign: 'center' }]}>{title}</Text>
       </Pressable>
@@ -56,7 +56,7 @@ export function IconButton({ icon, label, onPress, filled }: { icon: keyof typeo
   return (
     <Pressable
       onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={4}
-      android_ripple={{ color: '#FBEDE844', borderless: true, radius: 26 }}
+      android_ripple={{ color: ripple.icon, borderless: true, radius: 26 }}
       style={[styles.icon, filled && styles.filled]}>
       <Icon name={icon} />
     </Pressable>
@@ -70,7 +70,7 @@ export function Notice({ children, action, onPress }: { children: ReactNode; act
       <Icon name="warning" tint={color.ground} />
       <Text style={[type.body, styles.noticeText]}>{children}</Text>
       {action && onPress ? (
-        <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={styles.noticeAction} android_ripple={{ color: '#FBEDE833' }}>
+        <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={styles.noticeAction} android_ripple={{ color: ripple.onDark }}>
           <Text style={[type.label, { color: color.cream }]}>{action}</Text>
         </Pressable>
       ) : null}

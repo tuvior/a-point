@@ -5,7 +5,7 @@ import Thermo, { ThermoState } from '../../modules/thermo-link/src/ThermoLinkMod
 import { meats } from '../meats';
 import { useSlice } from '../slice/Plate';
 import { Rise } from '../Rise';
-import { color, gutter, type } from '../theme';
+import { color, gutter, ripple, type } from '../theme';
 import { Button, Notice, Text } from '../ui';
 import { askPermission } from '../useThermo';
 
@@ -45,7 +45,7 @@ export function Find({ state }: { state: ThermoState }) {
           <>
             <Text style={type.headline} accessibilityLiveRegion="polite">{!state.found.length ? 'Searching' : only ? 'Found it' : 'Pick your thermometer'}</Text>
             {state.found.length ? state.found.map((d) => (
-              <Pressable key={d.address} onPress={() => Thermo.pick(d.address)} accessibilityRole="button" style={styles.device} android_ripple={{ color: '#FBEDE833' }}>
+              <Pressable key={d.address} onPress={() => Thermo.pick(d.address)} accessibilityRole="button" style={styles.device} android_ripple={{ color: ripple.onDark }}>
                 <Text style={type.label}>{d.name}</Text>
                 {only ? null : <Text style={[type.small, styles.soft]}>{d.rssi > -65 ? 'Very close' : d.rssi > -85 ? 'Nearby' : 'Far away'}</Text>}
               </Pressable>

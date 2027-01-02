@@ -12,6 +12,9 @@ export const color = {
   white: '#FFFFFF',
 } as const;
 
+/** What a press leaves behind: on dark fills, on cream, and around a bare icon. */
+export const ripple = { onDark: '#FBEDE833', onCream: '#4B102033', icon: '#FBEDE844' } as const;
+
 const face = (w: '500Medium' | '700Bold' | '800ExtraBold') => ({ fontFamily: `Gabarito_${w}` });
 
 export const type = {
