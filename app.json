@@ -12,6 +12,11 @@
     "android": {
       "package": "app.meatthermo",
       "predictiveBackGestureEnabled": true,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#4B1020",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -23,7 +28,10 @@
         "expo-build-properties",
         {
           "android": {
-            "minSdkVersion": 31
+            "minSdkVersion": 31,
+            "buildArchs": [
+              "arm64-v8a"
+            ]
           }
         }
       ],
