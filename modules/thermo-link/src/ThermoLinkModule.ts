@@ -26,6 +26,8 @@ export type ThermoState = {
   offSoon: number | null;
   /** It has switched itself off. */
   off: boolean;
+  /** When this state was made, in milliseconds since 1970. */
+  now: number;
   cook: null | {
     meat: string;
     label: string;

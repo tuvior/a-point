@@ -6,7 +6,7 @@ import { color, type } from './theme';
 import { Text } from './ui';
 import type { ThermoState } from '../modules/thermo-link/src/ThermoLinkModule';
 
-type Props = { cook: NonNullable<ThermoState['cook']>; fahrenheit: boolean; stale: boolean };
+type Props = { cook: NonNullable<ThermoState['cook']>; /** Time of the state, in milliseconds since 1970. */ time: number; fahrenheit: boolean; stale: boolean };
 type Point = [minute: number, degrees: number];
 
 const LINE = 4;
@@ -16,7 +16,7 @@ const EDGE = LINE / 2;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** This cook so far, the target, and where the meat should come out: a dotted line to the likely moment on a bar as wide as the doubt. */
-export function Curve({ cook, fahrenheit, stale }: Props) {
+export function Curve({ cook, time, fahrenheit, stale }: Props) {
   const [{ w, h }, setSize] = useState({ w: 0, h: 0 });
   const screen = useWindowDimensions();
   const scale = Math.min(screen.fontScale, 1.5);
@@ -48,7 +48,7 @@ export function Curve({ cook, fahrenheit, stale }: Props) {
 
   const early = cook.takeOutAt < cook.target - 0.5;
   const mark = next ? { x: X(next.at), y: Y(cook.takeOutAt), at: next.at } : out ? { x: X(out[0]), y: Y(out[1]), at: out[0] } : null;
-  const when = (minute: number) => clock(new Date(Date.now() + (minute - now) * 60000));
+  const when = (minute: number) => clock(new Date(time + (minute - now) * 60000));
   const summary = [
     last ? `${stale ? 'Last reading' : 'Now'} ${deg(last[1], fahrenheit)}` : 'No reading yet',
     `target ${deg(cook.target, fahrenheit)}`,

@@ -20,8 +20,8 @@ function Root() {
 
   const cooking = state?.cook != null;
 
-  useEffect(() => { if (ringing) { setSettings(false); setChanging(false); } }, [ringing]);
-  useEffect(() => { if (!cooking) setChanging(false); }, [cooking]);
+  if (ringing && settings) setSettings(false);
+  if ((ringing || !cooking) && changing) setChanging(false);
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (settings) setSettings(false);

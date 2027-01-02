@@ -1,5 +1,5 @@
 import { Canvas, createPicture, Picture } from '@shopify/react-native-skia';
-import { createContext, ReactNode, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   cancelAnimation, SharedValue, useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue,
@@ -35,6 +35,9 @@ export type Scene = {
 type Stagehand = { show: (scene: Scene) => void; scroll: SharedValue<number> };
 const PlateContext = createContext<Stagehand | null>(null);
 
+/** The current scene, when its core last changed, and whether a finger on the slider is changing it. */
+type Shown = { scene: Scene; changedAt: number; held: boolean };
+
 /** A slice of just this meat. */
 const only = (index: number) => meats.map((_, i) => (i === index ? 1 : 0));
 
@@ -42,12 +45,23 @@ const same = (a: Scene, b: Scene) => (Object.keys({ ...a, ...b }) as (keyof Scen
 
 /** One slice for the whole app. It stays while screens come and go, and flows to wherever the current one puts it. */
 export function PlateProvider({ children }: { children: ReactNode }) {
-  const [scene, setScene] = useState<Scene | null>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
   const scroll = useSharedValue(0);
-  const hand = useMemo<Stagehand>(() => ({ show: (next) => setScene((old) => (old && same(old, next) ? old : next)), scroll }), [scroll]);
+  const hand = useMemo<Stagehand>(() => ({
+    show: (scene) => {
+      const now = Date.now();
+      setShown((old) => {
+        if (!old) return { scene, changedAt: 0, held: false };
+        if (same(old.scene, scene)) return old;
+        if (old.scene.core === scene.core) return { ...old, scene };
+        return { scene, changedAt: now, held: now - old.changedAt < motion.drag.within };
+      });
+    },
+    scroll,
+  }), [scroll]);
   return (
     <PlateContext.Provider value={hand}>
-      {scene ? <Plate scene={scene} scroll={scroll} /> : null}
+      {shown ? <Plate scene={shown.scene} held={shown.held} scroll={scroll} /> : null}
       {children}
     </PlateContext.Provider>
   );
@@ -61,7 +75,7 @@ export function useSlice(scene: Scene | null) {
   useLayoutEffect(() => { if (scene) show(scene); });
 }
 
-function Plate({ scene, scroll }: { scene: Scene; scroll: SharedValue<number> }) {
+function Plate({ scene, held, scroll }: { scene: Scene; held: boolean; scroll: SharedValue<number> }) {
   const { width: W, height: H } = useWindowDimensions();
   const still = useReducedMotion();
   const { meat, core, text, faded = false, searching, ringing = false } = scene;
@@ -83,14 +97,6 @@ function Plate({ scene, scroll }: { scene: Scene; scroll: SharedValue<number> })
   const flood = useSharedValue(ringing ? 1 : 0);
   const beat = useSharedValue(1);
 
-  // A finger on the slider sends a stream of changes. The slice follows it closely instead of easing into each one.
-  const changed = useRef({ core, at: 0, held: false });
-  if (changed.current.core !== core) {
-    const now = Date.now();
-    changed.current = { core, at: now, held: now - changed.current.at < motion.drag.within };
-  }
-  const held = changed.current.held;
-
   useEffect(() => {
     y.set(withSpring(scene.y, motion.travel));
     width.set(withSpring(scene.width, motion.travel));
@@ -101,6 +107,7 @@ function Plate({ scene, scroll }: { scene: Scene; scroll: SharedValue<number> })
     middle.set(withSpring(only(index), motion.reshape.core));
   }, [index, crust, middle]);
 
+  // A finger on the slider sends a stream of changes. The slice follows it closely instead of easing into each one.
   useEffect(() => { inside.set(withTiming(core, held ? motion.drag : motion.cook)); }, [core, held, inside]);
   useEffect(() => { heat.set(withTiming(outside, motion.heat)); }, [outside, heat]);
   useEffect(() => { air.set(withTiming(field ? 1 : 0, motion.air)); }, [field, air]);

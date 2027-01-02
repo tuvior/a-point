@@ -345,6 +345,7 @@ class Thermo private constructor(private val context: Context) : ThermometerLink
     "baseBattery" to baseBattery,
     "offSoon" to offIn?.takeIf { it <= OFF_SOON && !stale() },
     "off" to turnedOff(),
+    "now" to now().toDouble(),
     "cook" to cook?.let { c ->
       mapOf(
         "meat" to c.meat,

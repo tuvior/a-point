@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { cubicBezier, withTiming } from 'react-native-reanimated';
 import { type } from '../theme';
@@ -26,9 +26,9 @@ const [UP_IN, DOWN_IN, UP_OUT, DOWN_OUT] = [enter(roll.distance), enter(-roll.di
 type Props = { text: string; /** What the text says, to know whether it rose. */ value: number; tint: string; /** Swap digits without rolling. */ still: boolean };
 
 export function Rolling({ text, value, tint, still }: Props) {
-  const last = useRef({ value, rising: true });
-  if (last.current.value !== value) last.current = { value, rising: value > last.current.value };
-  const { rising } = last.current;
+  const [last, setLast] = useState({ value, rising: true });
+  if (last.value !== value) setLast({ value, rising: value > last.value });
+  const { rising } = last;
   const chars = [...text];
   return (
     <View style={styles.row}>

@@ -1,5 +1,5 @@
-import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
-import { PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ComponentRef, useEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { deg } from './format';
 import { doneness, Meat, meats } from './meats';
@@ -39,23 +39,8 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
   const step = fahrenheit ? 5 / 9 : 1;
   const set = (c: number) => onTarget(Math.min(meat.max, Math.max(meat.min, c)));
 
-  // The responder is created once, so it reads the current props from here.
-  const live = useRef({ meat, width, set, target });
-  live.current = { meat, width, set, target };
-  const pan = useMemo(() => {
-    const at = (x: number) => {
-      const { meat: m, width: w, set: s } = live.current;
-      s(m.min + ((x - THUMB / 2) / (w - THUMB)) * (m.max - m.min));
-    };
-    let from = 0;
-    return PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > Math.abs(g.dy),
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (e) => { from = e.nativeEvent.locationX; at(from); },
-      onPanResponderMove: (_, g) => at(from + g.dx),
-    });
-  }, []);
+  const grab = useRef({ x: 0, pageX: 0 });
+  const slideTo = (x: number) => set(meat.min + ((x - THUMB / 2) / (width - THUMB)) * (meat.max - meat.min));
 
   // Large text does not fit four in a row. Two and two reads better than three and one.
   const pairs = useWindowDimensions().fontScale > 1.1 && meat.stops.length === 4;
@@ -66,7 +51,15 @@ export function TargetPicker({ meat, target, fahrenheit, onTarget }: Omit<Props,
       <View style={styles.row}>
         <IconButton icon="minus" label="One degree less" filled onPress={() => set(target - step)} />
         <View
-          {...pan.panHandlers} style={styles.track} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+          onStartShouldSetResponder={() => true}
+          onResponderTerminationRequest={() => false}
+          onResponderGrant={({ nativeEvent: e }) => {
+            grab.current = { x: e.locationX, pageX: e.pageX };
+            slideTo(e.locationX);
+            return true; // keeps the screen from scrolling under the finger
+          }}
+          onResponderMove={({ nativeEvent: e }) => slideTo(grab.current.x + e.pageX - grab.current.pageX)}
+          style={styles.track} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
           accessible accessibilityRole="adjustable" accessibilityLabel="Target temperature"
           accessibilityValue={{ text: `${deg(target, fahrenheit)}, ${doneness(meat, target)}` }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}

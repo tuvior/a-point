@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BackHandler, StyleSheet, View } from 'react-native';
+import { BackHandler, StyleSheet } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import Thermo, { AlarmProblem, ThermoState } from '../../modules/thermo-link/src/ThermoLinkModule';
 import { Curve } from '../Curve';
@@ -22,7 +22,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
   // After a restart the curve still knows the last reading.
   const core = state.core ?? cook.curve.at(-1) ?? null;
   const resting = cook.phase === 'resting';
-  const at = (ms: number) => clock(new Date(Date.now() + ms));
+  const at = (ms: number) => clock(new Date(state.now + ms));
 
   const [headline, detail] = done ? ['Ready to eat', `Cooked for ${exactly(cook.elapsed)}`]
     : state.off ? ['Thermometer is off', 'Shake the handle to turn it on']
@@ -40,7 +40,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
   // The question takes the place of the headline and the buttons, so the slice and the curve stay in view.
   const [asked, setAsked] = useState(false);
   const asking = asked && !done;
-  useEffect(() => { if (done) setAsked(false); }, [done]);
+  if (asked && done) setAsked(false);
   useEffect(() => {
     if (!asking) return;
     const back = BackHandler.addEventListener('hardwareBackPress', () => { setAsked(false); return true; });
@@ -57,7 +57,7 @@ export function Cooking({ state, problems, onSettings, onChange }: Props) {
         <Text style={type.headline}>{asking ? `${end} this cook?` : headline}</Text>
         {detail ? <Text style={[type.body, styles.soft]}>{asking ? headline : detail}</Text> : null}
       </Rise>
-      <Curve cook={cook} fahrenheit={f} stale={state.stale} />
+      <Curve cook={cook} time={state.now} fahrenheit={f} stale={state.stale} />
       {asking ? (
         // The safe answer lies where the finger just was, so a double tap ends nothing.
         <Rise key="answers" style={styles.row}>
