@@ -5,6 +5,8 @@ const alarmText: Record<AlarmProblem, [string, string]> = {
   notifications: ['Notifications are off', 'Turn on'],
   volume: ['Alarm volume is at zero', 'Turn up'],
   silence: ['Total silence mutes the alarm', 'Change'],
+  channel: ['Alarm notifications are turned down', 'Turn up'],
+  fullScreen: ["Alarm can't fill the lock screen", 'Allow'],
   battery: ['Battery saving can stop the alarm', 'Turn off'],
 };
 

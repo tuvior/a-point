@@ -126,7 +126,7 @@ class Notices(private val context: Context) {
     private const val PROBLEM_ID = 3
     private const val OFF_ID = 4
     private const val COOK = "cook"
-    private const val ALARM = "alarm"
+    const val ALARM = "alarm"
     private const val PROBLEM = "problem"
     private const val COLOR = 0xFFD9455F.toInt()
   }

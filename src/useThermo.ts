@@ -11,7 +11,7 @@ export function useThermo() {
   return state;
 }
 
-/** Phone settings that could keep the alarm from being heard. Rechecked while the app is open. */
+/** Phone settings that could keep the alarm from being heard or seen. Rechecked while the app is open. */
 export function useAlarmProblems() {
   const [problems, setProblems] = useState<AlarmProblem[]>([]);
   useEffect(() => {

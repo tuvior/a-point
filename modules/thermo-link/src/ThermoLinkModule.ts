@@ -50,7 +50,7 @@ export type ThermoState = {
   };
 };
 
-export type AlarmProblem = 'notifications' | 'volume' | 'silence' | 'battery';
+export type AlarmProblem = 'notifications' | 'volume' | 'silence' | 'channel' | 'fullScreen' | 'battery';
 
 declare class ThermoLinkModule extends NativeModule<{ onState: (state: ThermoState) => void }> {
   connect(): void;

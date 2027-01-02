@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.lifecycle.Lifecycle
@@ -48,7 +49,7 @@ class ThermoLinkModule : Module() {
     Function("setFahrenheit") { on: Boolean -> thermo { setUnit(on) } }
     Function("setEarly") { on: Boolean -> thermo { setEarly(on) } }
 
-    /** Things in the phone's settings that could stop the alarm from being heard. */
+    /** Things in the phone's settings that could stop the alarm from being heard or seen. The first is the most important. */
     Function("alarmProblems") {
       val notifications = context.getSystemService(NotificationManager::class.java)
       val audio = context.getSystemService(AudioManager::class.java)
@@ -56,6 +57,10 @@ class ThermoLinkModule : Module() {
         if (!notifications.areNotificationsEnabled()) add("notifications")
         if (audio.getStreamVolume(AudioManager.STREAM_ALARM) <= audio.getStreamMinVolume(AudioManager.STREAM_ALARM)) add("volume")
         if (notifications.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_NONE) add("silence")
+        // Below high importance Android shows neither the alarm screen nor a banner.
+        val channel = notifications.getNotificationChannel(Notices.ALARM)
+        if (channel != null && channel.importance < NotificationManager.IMPORTANCE_HIGH) add("channel")
+        if (Build.VERSION.SDK_INT >= 34 && !notifications.canUseFullScreenIntent()) add("fullScreen")
         if (!context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)) add("battery")
       }
     }
@@ -65,6 +70,9 @@ class ThermoLinkModule : Module() {
       val intent = when (problem) {
         "bluetooth" -> Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
         "notifications" -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        "channel" -> Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+          .putExtra(Settings.EXTRA_CHANNEL_ID, Notices.ALARM)
+        "fullScreen" -> Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg)
         "volume" -> Intent(Settings.ACTION_SOUND_SETTINGS)
         "silence" -> Intent("android.settings.ZEN_MODE_SETTINGS")
         "battery" -> Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
