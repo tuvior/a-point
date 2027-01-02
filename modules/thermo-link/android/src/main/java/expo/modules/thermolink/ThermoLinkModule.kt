@@ -8,6 +8,8 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -16,6 +18,9 @@ class ThermoLinkModule : Module() {
   private val context: Context get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
   private fun thermo(action: Thermo.() -> Unit) { Thermo.get(context).run { handler.post { action() } } }
 
+  /** False once the app is fully hidden. Behind a system dialog it still shows, so it keeps updating. */
+  private fun onScreen() = (appContext.currentActivity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) == true
+
   override fun definition() = ModuleDefinition {
     Name("ThermoLink")
     Events("onState")
@@ -23,13 +28,14 @@ class ThermoLinkModule : Module() {
     OnStartObserving("onState") {
       thermo {
         restore()
-        onState = { sendEvent("onState", state()) }
+        // A cook lasts for hours, mostly with the screen off. Drawing it then only costs battery.
+        onState = { if (onScreen()) sendEvent("onState", state()) }
         setVisible(true)
-        onState?.invoke()
+        sendEvent("onState", state())
       }
     }
     OnStopObserving("onState") { thermo { onState = null } }
-    OnActivityEntersForeground { thermo { setVisible(true) } }
+    OnActivityEntersForeground { thermo { setVisible(true); onState?.invoke() } }
     OnActivityEntersBackground { thermo { setVisible(false) } }
 
     Function("connect") { thermo { connect() } }
