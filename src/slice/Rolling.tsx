@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { cubicBezier, withTiming } from 'react-native-reanimated';
+import { useEffect, useState } from 'react';
+import { AppState, StyleSheet, View } from 'react-native';
+import Animated, { cubicBezier, LayoutAnimationConfig, withTiming } from 'react-native-reanimated';
 import { type } from '../theme';
 import { roll } from './motion';
 
@@ -29,18 +29,26 @@ export function Rolling({ text, value, tint, still }: Props) {
   const [last, setLast] = useState({ value, rising: true });
   if (last.value !== value) setLast({ value, rising: value > last.value });
   const { rising } = last;
+  // A roll that is cut off when the app is hidden never finishes, so the digits are drawn afresh on return.
+  const [returns, setReturns] = useState(0);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => { if (next === 'active') setReturns((n) => n + 1); });
+    return () => sub.remove();
+  }, []);
   const chars = [...text];
   return (
-    <View style={styles.row}>
-      {chars.map((c, i) => (
-        // Counted from the right, so the ones stay the ones when a hundred appears.
-        <View key={chars.length - i}>
-          <Animated.Text key={c} allowFontScaling={false} entering={still ? undefined : rising ? UP_IN : DOWN_IN} exiting={still ? undefined : rising ? UP_OUT : DOWN_OUT} style={[type.hero, styles.digit, RECOLOR, { color: tint }]}>
-            {c}
-          </Animated.Text>
-        </View>
-      ))}
-    </View>
+    <LayoutAnimationConfig key={returns} skipEntering={returns > 0} skipExiting>
+      <View style={styles.row}>
+        {chars.map((c, i) => (
+          // Counted from the right, so the ones stay the ones when a hundred appears.
+          <View key={chars.length - i}>
+            <Animated.Text key={c} allowFontScaling={false} entering={still ? undefined : rising ? UP_IN : DOWN_IN} exiting={still ? undefined : rising ? UP_OUT : DOWN_OUT} style={[type.hero, styles.digit, RECOLOR, { color: tint }]}>
+              {c}
+            </Animated.Text>
+          </View>
+        ))}
+      </View>
+    </LayoutAnimationConfig>
   );
 }
 
